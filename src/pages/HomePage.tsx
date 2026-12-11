@@ -1,11 +1,10 @@
-import { useLayoutEffect, useState } from 'react'
+import { useLayoutEffect } from 'react'
 import { useLocation, useNavigationType } from 'react-router-dom'
-import type { ProjectFilterId } from '../data/types'
 import { useUI } from '../context/UIContext'
 import { WorkFirst } from '../components/sections/WorkFirst'
 import { Profile } from '../components/sections/Profile'
 import { Timeline } from '../components/sections/Timeline'
-import { Projects } from '../components/sections/Projects'
+import { CategoryIndex } from '../components/sections/CategoryIndex'
 import { Contact } from '../components/sections/Contact'
 
 /**
@@ -19,7 +18,6 @@ export function HomePage() {
   const location = useLocation()
   const navigationType = useNavigationType()
   /* 从详情页返回时恢复进入前的筛选状态 */
-  const [filter, setFilter] = useState<ProjectFilterId | 'all'>(projectsState.filter)
 
   /* 首页滚动（统一入口，其他页面交给 ScrollManager）：
    * - location.state.scrollTo（如「返回项目库」）：直接定位到目标区块（不先回顶部再滚下来）；
@@ -54,7 +52,7 @@ export function HomePage() {
     <>
       <main>
         <WorkFirst />
-        <Projects filter={filter} onFilterChange={setFilter} />
+        <CategoryIndex />
         <Profile />
         <Timeline />
         <Contact onReturnHome={() => window.scrollTo({ top: 0, behavior: 'auto' })} />
