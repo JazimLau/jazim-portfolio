@@ -10,8 +10,8 @@ import { PageTransition } from './components/layout/PageTransition'
 import { ScrollManager } from './components/layout/ScrollManager'
 import { LangTransition } from './components/layout/LangTransition'
 import { HomePage } from './pages/HomePage'
-import { ProjectDetailPage } from './pages/ProjectDetailPage'
-import { CaseViewerPage } from './pages/CaseViewerPage'
+import { ResourceGallery } from './pages/ResourceGallery'
+
 import { NotFoundPage } from './pages/NotFoundPage'
 
 import { PixelBackdrop } from './components/ui/PixelBackdrop'
@@ -52,8 +52,8 @@ export default function App() {
       <PageTransition skip>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-          <Route path="/projects/:slug/case/:caseId" element={<CaseViewerPage />} />
+          <Route path="/projects/:slug" element={<ResourceGallery />} />
+          <Route path="/projects/:slug/case/:caseId" element={<ResourceGallery />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </PageTransition>

@@ -1,0 +1,12 @@
+.rg{min-height:100vh;padding:110px clamp(18px,5vw,90px) 70px;color:#f3f4ed;background:#0b100e}
+.rg h1{font-size:clamp(26px,4vw,54px);margin:10px 0 28px}.rg p{color:#b8c1b9;margin:18px 0;max-width:75ch}
+.rg button,.rg nav a{color:inherit;background:#111814;border:1px solid #39443d;padding:10px;cursor:pointer}
+.rg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.rg-grid button{padding:0;text-align:left;overflow:hidden}.rg-grid img,.rg-empty{width:100%;aspect-ratio:16/9;object-fit:cover;display:grid;place-items:center;background:#202922}
+.rg-grid strong,.rg-grid small{display:block;margin:12px 16px}.rg-grid small{color:#b4c0b7}
+.rg button:hover,.rg button:focus-visible,.rg button[aria-current=true]{border-color:#b8fb46}
+.rg dialog{background:#0b100e;color:inherit;border:1px solid #48534d;margin:auto;padding:12px;width:min(1100px,94vw,125vh);max-height:95dvh;overflow:auto}
+.rg dialog::backdrop{background:#000d}.rg dialog header,.rg dialog footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px}
+.rg dialog footer div{display:flex;overflow:auto;gap:6px;flex:1}.rg dialog footer div button{position:relative;padding:2px;flex:0 0 78px}
+.rg dialog footer img{width:100%;aspect-ratio:16/9;object-fit:cover}.rg dialog footer b{position:absolute;bottom:2px;right:2px;background:#111;color:white;padding:1px 4px}
+.rg-large{width:100%;max-height:65vh;object-fit:contain}.rg button:disabled{opacity:.35}
