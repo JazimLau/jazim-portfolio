@@ -1,12 +1,23 @@
-.rg{min-height:100vh;padding:110px clamp(18px,5vw,90px) 70px;color:#f3f4ed;background:#0b100e}
-.rg h1{font-size:clamp(26px,4vw,54px);margin:10px 0 28px}.rg p{color:#b8c1b9;margin:18px 0;max-width:75ch}
-.rg button,.rg nav a{color:inherit;background:#111814;border:1px solid #39443d;padding:10px;cursor:pointer}
-.rg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
-.rg-grid button{padding:0;text-align:left;overflow:hidden}.rg-grid img,.rg-empty{width:100%;aspect-ratio:16/9;object-fit:cover;display:grid;place-items:center;background:#202922}
-.rg-grid strong,.rg-grid small{display:block;margin:12px 16px}.rg-grid small{color:#b4c0b7}
-.rg button:hover,.rg button:focus-visible,.rg button[aria-current=true]{border-color:#b8fb46}
-.rg dialog{background:#0b100e;color:inherit;border:1px solid #48534d;margin:auto;padding:12px;width:min(1100px,94vw,125vh);max-height:95dvh;overflow:auto}
-.rg dialog::backdrop{background:#000d}.rg dialog header,.rg dialog footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px}
-.rg dialog footer div{display:flex;overflow:auto;gap:6px;flex:1}.rg dialog footer div button{position:relative;padding:2px;flex:0 0 78px}
-.rg dialog footer img{width:100%;aspect-ratio:16/9;object-fit:cover}.rg dialog footer b{position:absolute;bottom:2px;right:2px;background:#111;color:white;padding:1px 4px}
-.rg-large{width:100%;max-height:65vh;object-fit:contain}.rg button:disabled{opacity:.35}
+.rg{min-height:100vh;padding:110px clamp(20px,5vw,90px) 72px;color:#f1f3eb;background-color:#0a0e10;background-image:linear-gradient(#9193ae0c 1px,transparent 1px),linear-gradient(90deg,#9193ae0c 1px,transparent 1px);background-size:32px 32px}
+.rg h1{font-size:clamp(28px,4vw,56px);margin:12px 0 30px}
+.rg nav a,.rg button{color:inherit;font:inherit}
+.rg nav a,.rg-close{display:inline-grid;place-items:center;background:#12151a;border:1px solid #454452;padding:8px 12px;text-decoration:none}
+.rg-kicker,.rg-grid small,.rg dialog header{font:600 12px var(--font-mono);letter-spacing:.12em;color:var(--accent-lime,#b8ff3d)}
+.rg-kicker{margin:26px 0 0}
+.rg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px}
+.rg-grid>a,.rg-grid>button{position:relative;display:block;padding:0 0 16px;text-align:left;color:inherit;text-decoration:none;background:#111519;border:1px solid #393a44;border-top:2px solid var(--accent-purple,#7557ff);border-radius:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);cursor:pointer}
+.rg-grid>:is(:hover,:focus-visible){background:#1a201c;border-color:var(--accent-lime,#b8ff3d)}
+.rg-grid small,.rg-grid strong{display:block;margin:12px 16px 0}
+.rg-grid strong{font-size:1.1rem;margin-top:6px}
+.rg-cover{display:grid;position:relative;aspect-ratio:16/9;overflow:hidden;place-items:center;background:repeating-linear-gradient(135deg,#191a25 0 12px,#212030 12px 14px);color:#beb5ff;font:700 1em var(--font-mono)}
+.rg-cover img,.rg-cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rg-desc{max-width:68ch;margin-top:24px;color:#bcc2bc;line-height:1.8}
+.rg dialog{width:min(1120px,94vw,134vh);max-height:94dvh;overflow:auto;margin:auto;background:#080b0e;color:#fff;border:1px solid var(--accent-purple,#7557ff);box-shadow:4px 4px 0 #29233b;padding:10px}
+.rg dialog::backdrop{background:#040609eb}
+.rg dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 8px}
+.rg button.rg-close{width:36px;height:36px;padding:0;font:24px/1 var(--font-mono);cursor:pointer}
+.rg-film{display:block;width:100%;max-height:68dvh;aspect-ratio:16/9;object-fit:contain;background:#000;color-scheme:dark}
+.rg dialog footer{display:flex;gap:7px;overflow-x:auto;padding-top:9px}
+.rg dialog footer button{position:relative;flex:0 0 86px;border:1px solid #464650;padding:2px;background:#101218;cursor:pointer}
+.rg dialog footer button[aria-current=true],.rg-close:hover{border-color:var(--accent-lime,#b8ff3d)}
+.rg dialog footer b{position:absolute;bottom:3px;right:4px;background:#090b10;color:white;padding:0 4px;font:12px var(--font-mono)}
