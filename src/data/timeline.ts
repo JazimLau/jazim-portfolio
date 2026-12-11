@@ -12,7 +12,7 @@ export const timeline: TimelineEntry[] = [
     index: '01',
     period: '2026.10 — PRESENT',
     org: lt('网易（杭州）网络有限公司', 'NetEase (Hangzhou) Network Co., Ltd.'),
-    role: lt('动效设计师 VX（校招实习）', 'VX Motion Designer (Graduate Internship)'),
+    role: lt('动效设计师 VX（校招实习）', 'Motion Designer (VX) · Campus Recruitment Intern'),
     dept: lt('网易互娱 ·《第五人格》项目组', 'NetEase Games · Identity V'),
     kind: 'MISSION',
     status: 'ACTIVE',

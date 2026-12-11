@@ -1,5 +1,5 @@
 import { restoreReloadPosition, restoredThisRender, clearReloadMarker } from '../lib/reloadPosition'
-import { useLayoutEffect } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { useLocation, useNavigationType } from 'react-router-dom'
 import { useUI } from '../context/UIContext'
 import { WorkFirst } from '../components/sections/WorkFirst'
@@ -16,6 +16,7 @@ import { Contact } from '../components/sections/Contact'
  */
 export function HomePage() {
   const { ready, projectsState } = useUI()
+  const handled = useRef<string | null>(null)
   const location = useLocation()
   const navigationType = useNavigationType()
   /* 从详情页返回时恢复进入前的筛选状态 */
@@ -27,11 +28,12 @@ export function HomePage() {
    *   精确滚动位置（进入案例 / 详情页前由 onOpenCase 保存）。
    * 在 layout 阶段（React 提交后、绘制前）执行，先于绘制，避免与旧滚动位置抢滚动。 */
   useLayoutEffect(() => {
-    if (!ready) return
+    if (!ready || handled.current === location.key) return
+    handled.current = location.key
     if (navigationType !== 'POP') clearReloadMarker()
     if (restoreReloadPosition() || restoredThisRender()) return
     const target = (location.state as { scrollTo?: string } | null)?.scrollTo
-    if (target) {
+    if (target && navigationType !== 'POP') {
       const el = document.getElementById(target)
       if (!el) return
       // 同步直接定位到目标区块（原生 scrollTo 同步生效，无平滑库介入）
@@ -49,7 +51,7 @@ export function HomePage() {
     if (y == null) return
     const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
     window.scrollTo({ top: Math.min(y, maxY), behavior: 'auto' })
-  }, [location.state, ready, projectsState.scrollY, navigationType])
+  }, [location.key, location.state, ready, projectsState.scrollY, navigationType])
 
   return (
     <>

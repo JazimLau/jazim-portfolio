@@ -69,9 +69,9 @@ export function WorkFirst() {
         <aside className={styles.rail}>
           <p className={styles.eyebrow}>{t('精选动效 / SELECTED MOTION', 'SELECTED MOTION')}</p>
           <h2>{t('先看作品。', 'See the work.')}</h2>
-          <p className={styles.note}>{t('从视觉预演到实时交互', 'From visual previs to real-time interaction')}</p>
+          <p className={styles.note}>{t('从视觉预演到实时交互', 'From motion studies to real-time UI')}</p>
           <div className={styles.choices}>{picks.map((p, i) => <button key={p.code} type="button" className={`${styles.choice} ${i === active ? styles.active : ''}`} aria-pressed={i === active} onClick={() => { setActive(i); setClipIndex(0) }}><span className={styles.number}>0{i+1}</span><span><strong>{t(...p.name as [string,string])}</strong><small>{p.code}</small></span><ArrowUpRight size={20}/></button>)}</div>
-          <Link className={styles.primary} to={clip.to.split('?')[0]} onClick={remember}>{t('浏览本组作品', 'Browse this collection')}<ArrowRight size={18}/></Link>
+          <Link className={styles.primary} to={clip.to.split('?')[0]} onClick={remember}>{t('浏览本组作品', 'Explore this collection')}<ArrowRight size={18}/></Link>
           <p className={styles.note}>{t('默认静音 · 可暂停 / 全屏观看', 'Muted by default · Pause / Fullscreen')}</p>
         </aside>
       </div>

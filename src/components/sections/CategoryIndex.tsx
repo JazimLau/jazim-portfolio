@@ -7,9 +7,9 @@ import './category-index.css'
 const cards = [
   ['leihuo-external-motion-system','网易雷火游戏动效','NetEase Leihuo'],
   ['game-ui-motion-studies','游戏 UI 动效练习','Game UI Motion Studies'],
-  ['game-promotion-films','游戏宣发视频','Game Trailers'],
+  ['game-promotion-films','游戏宣发视频','Game Promotional Videos'],
   ['game-ad-films','游戏广告视频','Game Ads'],
-  ['game-social-videos','游戏社媒视频','Social Videos'],
+  ['game-social-videos','游戏社媒视频','Gaming Social Media Videos'],
 ] as const
 
 const posterFiles=import.meta.glob('/public/assets/stills/*.jpg')
