@@ -300,7 +300,7 @@ export function ProjectCard({
                 {visibleVideos.map(i => <button type="button" key={i} aria-label={t('视频', 'Video') + ' ' + (i + 1)} aria-current={i === activeVideoIndex ? 'true' : undefined} onClick={() => onVideoChange?.(i)}>{String(i + 1).padStart(2, '0')}</button>)}
                 <button type="button" disabled={activeVideoIndex === videoCount - 1} onClick={() => onVideoChange?.(activeVideoIndex + 1)} aria-label={t('下一条视频', 'Next video')}><ChevronRight size={18}/></button>
               </div>
-              {currentCase && currentWork && <Link className={styles.currentWorkLink} to={`/projects/${project.slug}/case/${currentCase.id}?work=${currentWork.id}`} onClick={() => onOpenCase?.(currentCase.id)}>{t('查看当前视频的案例详情', 'View this video’s case study')} ↗</Link>}
+              {currentCase && currentWork && <Link className={styles.currentWorkLink} to={`/projects/${project.slug}/case/${currentCase.id}`} onClick={() => onOpenCase?.(currentCase.id)}>{t('浏览本组作品', 'Browse this collection')} ↗</Link>}
             </nav>}
             <span className={styles.sideTitle}>{project.slug === 'leihuo-external-motion-system' ? t('雷火实习累计', 'LEIHUO INTERNSHIP TOTALS') : t('本方向累计数据', 'DISCIPLINE TOTALS')}</span>
             <p className={styles.scopeNote}>{t('以下为整个方向的统计，不是当前单个作品的成果。', 'These figures cover the discipline, not the individual work above.')}</p>
