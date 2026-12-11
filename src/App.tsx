@@ -1,3 +1,4 @@
+import { PixelMotion } from './components/layout/PixelMotion'
 import { useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { initGlobalMotionGuards } from './lib/gsap'
@@ -48,6 +49,7 @@ export default function App() {
       <Navbar active={active} />
       <LangTransition />
       <ScrollManager />
+      <PixelMotion />
 
       <PageTransition skip>
         <Routes>

@@ -1,3 +1,4 @@
+import { restoreReloadPosition, restoredThisRender, clearReloadMarker } from '../lib/reloadPosition'
 import { useLayoutEffect } from 'react'
 import { useLocation, useNavigationType } from 'react-router-dom'
 import { useUI } from '../context/UIContext'
@@ -27,6 +28,8 @@ export function HomePage() {
    * 在 layout 阶段（React 提交后、绘制前）执行，先于绘制，避免与旧滚动位置抢滚动。 */
   useLayoutEffect(() => {
     if (!ready) return
+    if (navigationType !== 'POP') clearReloadMarker()
+    if (restoreReloadPosition() || restoredThisRender()) return
     const target = (location.state as { scrollTo?: string } | null)?.scrollTo
     if (target) {
       const el = document.getElementById(target)

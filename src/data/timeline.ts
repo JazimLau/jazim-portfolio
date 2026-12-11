@@ -24,6 +24,26 @@ export const timeline: TimelineEntry[] = [
       lt('主导部门知识库搭建，参与动效制作流程与基础工具优化；收集并整理玩家反馈及社区舆情。',
          'Lead development of the team knowledge base, improve motion production workflows and tools, and collect player and community feedback.'),
     ],
+    dutyGroups: [
+      {
+        code: 'UI',
+        label: lt('界面动效', 'UI MOTION'),
+        items: [
+          lt('《第五人格》活动界面的动效方案设计与输出', 'Motion design and asset delivery for Identity V event screens'),
+          lt('弹窗、按钮、背包及战斗 HUD 的交互反馈', 'Interaction feedback for popups, buttons, inventory and combat HUD'),
+          lt('奖励展示、界面入场与切换转场', 'Reward reveals, screen entrances and transitions'),
+        ],
+      },
+      {
+        code: 'DEV',
+        label: lt('落地与建设', 'IMPLEMENTATION & TOOLS'),
+        items: [
+          lt('与引擎程序协作调试参数，走查上线效果与设计方案的一致性', 'Tune motion with engine programmers and review the in-game result against the design'),
+          lt('主导部门知识库搭建，优化动效工具与制作流程', 'Lead the team knowledge base and improve motion tools and production workflows'),
+          lt('收集玩家反馈与社区舆情，整理界面体验问题', 'Collect player and community feedback and document interface issues'),
+        ],
+      },
+    ],
     keywords: [
       lt('端内 UI 动效','IN-GAME UI'),
       lt('引擎调试','ENGINE IMPLEMENTATION'),

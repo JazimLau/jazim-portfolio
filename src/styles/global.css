@@ -552,3 +552,15 @@ section[id] { scroll-margin-top: 92px; }
     repeating-linear-gradient(90deg,rgba(117,87,255,.7) 0 6px,transparent 6px 13px) left center/100% 1px no-repeat;
 }
 #projects,#timeline,#contact{position:relative}
+/* PIXEL FEEDBACK V2 */
+:where(.rg-grid,.category-index,.featured-clips,.portfolio-pdf) :is(a,button):focus-visible{
+  outline:2px solid var(--accent-lime,#b8ff3d);outline-offset:3px
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .category-index a,.rg-grid>a,.rg-grid>button,.featured-clips button,.portfolio-pdf a{
+    transition:border-color .16s,background-color .16s,box-shadow .16s,transform .16s
+  }
+  .category-index a:hover,.rg-grid>a:hover,.rg-grid>button:hover{
+    box-shadow:inset 3px 0 0 var(--accent-lime,#b8ff3d);transform:translateY(-2px)
+  }
+}

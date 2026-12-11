@@ -1,3 +1,4 @@
+import { restoreReloadPosition, restoredThisRender, clearReloadMarker } from '../../lib/reloadPosition'
 import { useLayoutEffect, useRef } from 'react'
 import { useLocation, useNavigationType } from 'react-router-dom'
 
@@ -22,6 +23,11 @@ export function ScrollManager() {
   const firstRender = useRef(true)
 
   useLayoutEffect(() => {
+    if (navigationType !== 'POP') clearReloadMarker()
+    if (location.pathname !== '/' && (restoreReloadPosition() || restoredThisRender())) {
+      firstRender.current = false
+      return
+    }
     const isFirst = firstRender.current
     firstRender.current = false
 

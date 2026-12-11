@@ -814,3 +814,47 @@
 .resultStatValue,.resultStatLabel{min-width:0;white-space:normal;overflow-wrap:anywhere}
 .resultStatValue{line-height:1.15}
 .resultStatLabel{line-height:1.45}
+/* EXPERIENCE LAYOUT V2 */
+.detail,.detailInner,.headInfo,.dutyGroup,.block{min-width:0}
+.detailInner{
+  border:1px solid #353c39;
+  border-top:2px solid #7062b2;
+  background:linear-gradient(125deg,#131a18,#0d1212 68%);
+}
+.entryActive .detailInner{border-top-color:var(--accent-lime,#b8ff3d)}
+.org{font-size:clamp(23px,2.5vw,40px);line-height:1.18;overflow-wrap:anywhere}
+.role{color:#a497ff;font-size:clamp(16px,1.45vw,23px);line-height:1.4}
+.metaLine,.deptLine,.keywords{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.metaLine{padding-block:9px;border-top:1px dashed #414640}
+.block{margin-top:clamp(18px,2vw,28px)}
+.blockLabel{letter-spacing:.09em}
+.dutyGroups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dutyGroup{
+  height:auto;padding:clamp(14px,1.5vw,22px);
+  border:1px solid #323b36;border-top:2px solid #4a514c;
+  background:#ffffff03;
+}
+.dutyGroupLabel{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.dutyItem{align-items:baseline;line-height:1.65;overflow-wrap:anywhere}
+.dutyTick,.dutyGroupTick{flex-shrink:0}
+.keywords{overflow:visible}
+.keyword{white-space:normal;line-height:1.45}
+.resultStats{
+  width:100%;max-width:none;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr));
+  gap:8px;align-items:stretch;
+}
+.resultStatCard{
+  min-width:0;height:auto;min-height:76px;overflow:visible;
+  justify-content:flex-start;gap:6px;padding:12px;
+}
+.resultStatValue,.resultStatLabel{white-space:normal;overflow-wrap:anywhere;line-height:1.15}
+.resultStatLabel{line-height:1.45}
+@media(max-width:760px){
+  .dutyGroups{grid-template-columns:1fr}
+  .resultStats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:no-preference){
+  .statusLive .statusDot{animation:vx-live 3s steps(3,end) infinite}
+  @keyframes vx-live{0%,75%,100%{opacity:1}85%{opacity:.55}}
+}
