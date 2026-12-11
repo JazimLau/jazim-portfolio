@@ -22,7 +22,6 @@ import { VideoPreview } from '../components/ui/VideoPreview'
 import { VideoNavButton } from '../components/ui/VideoNav'
 import { MagneticButton } from '../components/ui/MagneticButton'
 import { PixelSceneBackground } from '../components/ui/PixelSceneBackground'
-import { ProjectBrief } from '../components/ui/ProjectBrief'
 import { DesignRationale } from '../components/ui/DesignRationale'
 import styles from './CaseViewerPage.module.css'
 
@@ -256,10 +255,7 @@ export function CaseViewerPage() {
 
   /* 顶部简介 / 元数据：work 级优先，缺失时回落 case 级，使每个子项目顶部信息完全独立 */
   const heroDesc = currentWork?.description ?? projectCase.description
-  const heroMeta = currentWork?.meta ?? projectCase.meta
-  const heroDate = currentWork?.date ?? projectCase.date
   const heroRole = currentWork?.role ?? projectCase.role
-  const heroTags = currentWork?.tags ?? projectCase.tags
 
   /* 子项目独立详情：优先取当前活动（work）的 detail，其次取案例（case）级 detail。
      每个子项目拥有自己的 01—07 章节，不继承父级项目介绍；缺少 detail 时正文留空。 */
@@ -368,31 +364,11 @@ export function CaseViewerPage() {
               <span className={styles.heroZh}>{workNameZh}</span>
             </span>
 
-            <p className={styles.heroDesc}>{tx(heroMeta)}{project.slug === 'game-ui-motion-studies' ? t(' · 个人练习 / 自学实践', ' · Personal practice / Self-study') : ''}</p>
-            <ProjectBrief project={project} detail={detail || undefined} role={heroRole} caseLevel />
-
-            <ul className={styles.meta}>
-              <li className={styles.metaItem}>
-                <span className={styles.metaKey}>{t('平台', 'PLATFORM')}</span>
-                <span className={styles.metaVal}>{tx(heroMeta)}</span>
-              </li>
-              {heroDate && (
-                <li className={styles.metaItem}>
-                  <span className={styles.metaKey}>{t('时间', 'DATE')}</span>
-                  <span className={styles.metaVal}>{tx(heroDate)}</span>
-                </li>
-              )}
-              {heroRole && (
-                <li className={styles.metaItem}>
-                  <span className={styles.metaKey}>{t('职责', 'ROLE')}</span>
-                  <span className={styles.metaVal}>{tx(heroRole)}</span>
-                </li>
-              )}
-              <li className={styles.metaItem}>
-                <span className={styles.metaKey}>{t('标签', 'TAGS')}</span>
-                <span className={styles.metaVal}>{heroTags.join(' / ')}</span>
-              </li>
-            </ul>
+            <details key={currentWork?.id ?? caseId}>
+              <summary>{t('作品介绍', 'About this work')}</summary>
+              <p className={styles.heroDesc}>{tx(heroDesc)}</p>
+              {heroRole && <p>{t('我的工作：', 'My role: ')}{tx(heroRole)}</p>}
+            </details>
           </div>
 
           {/* 案例作品区：有活动项目 → 活动视频播放器（循环播放，左右箭头跨活动切换）；

@@ -650,21 +650,11 @@ export function Projects({ filter, onFilterChange }: ProjectsProps) {
                   project={p}
                   position={positionOf(i)}
                   onFocus={() => setActive(i)}
-                  onOpenCase={(caseId?: string) => {
-                    /* 保存轮播现场：filter / subFilter / 卡片序号 / activeVideo / 滚动位置，
-                       从详情页 / 案例页返回时恢复。从一级卡片的二级产品条进入时
-                       以目标产品卡为准（而非当前一级卡片）。
-                       videoIndex 一律原样保存，返回时精确恢复到离开前的视频
-                       （含从二级产品条进入的情形，满足「返回恢复 VIDEO 02」验收）。
-                       主动切换产品（点二级筛选）时的归零由本组件 prevActiveForVideo
-                       逻辑独立负责，与返回恢复互不干扰。 */
-                    const targetIdx = caseId
-                      ? Math.max(0, list.findIndex((x) => x.caseId === caseId))
-                      : active
+                  onOpenCase={() => {
                     setProjectsState({
                       filter,
-                      subFilter: caseId ?? activeSub,
-                      index: targetIdx,
+                      subFilter: activeSub,
+                      index: active,
                       videoIndex,
                       scrollY: window.scrollY,
                     })

@@ -238,19 +238,21 @@ export function ProjectCard({
               )}
               <div className={styles.subModuleList}>
                 {orderCasesBySubFilter(project).map((c, ci) => (
-                  <Link
+                  <button
                     key={c.id}
-                    to={`/projects/${project.slug}/case/${c.id}`}
+                    type="button"
+                    disabled={!project.videos?.some(v => videoOwner[v] === c.id)}
+                    aria-pressed={currentOwner === c.id}
                     className={`${styles.subModuleChip} ${
                       currentOwner === c.id ? styles.subModuleChipOn : ''
                     }`}
-                    onClick={() => onOpenCase?.(c.id)}
+                    onClick={() => { const idx = project.videos?.findIndex(v => videoOwner[v] === c.id) ?? -1; if (idx >= 0) onVideoChange?.(idx) }}
                     onPointerDown={triggerFlash}
                     data-cursor="open"
                   >
                     <span className={styles.subModuleIndex}>{String(ci + 1).padStart(2, '0')}</span>
                     <span>{tx(caseDisplayName(c))}</span>
-                  </Link>
+                  </button>
                 ))}
               </div>
             </div>

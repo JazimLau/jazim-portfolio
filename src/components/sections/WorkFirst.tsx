@@ -73,12 +73,7 @@ export function WorkFirst() {
         </aside>
       </div>
     </section>
-    <section id="selected" className={`${styles.selected} shell`}>
-      <div className={styles.sectionHead}><h2>{t('精选作品', 'Selected work')}<span> / SELECTED WORK</span></h2><span>01 — {String(picks.length).padStart(2, '0')}</span></div>
-      <div className={styles.cards}>{picks.map((p,i) => <Link key={p.code} className={styles.card} to={featuredWorks[i][0].to} onClick={remember}>
-        <div className={styles.thumb}><img src={siteAsset(videoStill(featuredWorks[i][0].video))} alt={tx(featuredWorks[i][0].name)} loading="lazy"/><span>0{i+1} / {p.code}</span><ArrowUpRight size={26}/></div>
-        <div className={styles.cardBody}><p className={styles.eyebrow}>{t(...p.kind as [string,string])}</p><h3>{t(...p.name as [string,string])}</h3><p>{t(...p.role as [string,string])}</p><p className={styles.result}>{t(...p.result as [string,string])}</p><span className={styles.cardLink}>{t('观看项目', 'View project')} <ArrowRight size={16}/></span></div>
-      </Link>)}</div>
+    <section className="shell">
       <div className={styles.more}><a href={siteAsset('/assets/files/Jazim-Lau-Portfolio.pdf')} download>{t('下载作品集 PDF ↓', 'PORTFOLIO PDF ↓')}</a><span>{t('更多作品', 'Explore more')}</span><Link to="/projects/game-ui-motion-studies">GAME UI MOTION ↗</Link><Link to="/projects/leihuo-external-motion-system/case/tianyu">AI WORKFLOW ↗</Link><Link to="/projects/game-ad-films">VIDEO WORK ↗</Link></div>
     </section>
   </>
