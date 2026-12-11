@@ -21,3 +21,15 @@
 .rg dialog footer button{position:relative;flex:0 0 86px;border:1px solid #464650;padding:2px;background:#101218;cursor:pointer}
 .rg dialog footer button[aria-current=true],.rg-close:hover{border-color:var(--accent-lime,#b8ff3d)}
 .rg dialog footer b{position:absolute;bottom:3px;right:4px;background:#090b10;color:white;padding:0 4px;font:12px var(--font-mono)}
+.rg-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,32px)}
+.rg-grid .rg-cover{aspect-ratio:1.65}
+.rg-grid .rg-cover img,.rg-grid .rg-cover video{object-fit:contain;background:#080a0d}
+.rg-pages{display:flex;align-items:center;justify-content:center;gap:18px;margin:24px;font-family:var(--font-mono)}
+.rg-pages button{background:#171820;border:1px solid #7557ff;padding:8px 14px;cursor:pointer}
+.rg-pages button:disabled{opacity:.35}
+.rg-grid>a,.rg-grid>button{transition:transform .16s,border-color .16s}
+.rg-grid>:hover{transform:translateY(-3px)}
+.rg-kicker:before{content:'▦ ';color:#7557ff}
+@media(max-width:1000px){.rg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.rg-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rg-grid>*{transition:none!important;transform:none!important}}

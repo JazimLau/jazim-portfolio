@@ -9,3 +9,9 @@
 .category-index a span{color:var(--accent-lime);font:700 22px var(--font-mono)}
 .category-index a:is(:hover,:focus-visible){border-color:var(--accent-lime);outline:1px solid var(--accent-lime)}
 @media(max-width:680px){.category-index>div{grid-template-columns:1fr}.category-index a,.category-index a:nth-child(-n+2){grid-column:auto;aspect-ratio:2.6}}
+.category-index .ci-mosaic{position:absolute;inset:-12%;z-index:-2;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:5px;transform:rotate(-5deg);background:#0a0c10}
+.category-index .ci-mosaic img{position:static;z-index:auto;min-height:0;min-width:0;object-position:center 32%;filter:brightness(.78)}
+.category-index a:hover .ci-mosaic{filter:brightness(1.12)}
+.category-index a{transition:transform .16s,border-color .16s}
+.category-index a:hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){.category-index a{transition:none;transform:none}}

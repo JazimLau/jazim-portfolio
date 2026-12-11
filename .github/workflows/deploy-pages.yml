@@ -10,6 +10,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      sync_cos:
+        description: 'Also refresh the COS static mirror'
+        type: boolean
+        default: false
 
 permissions:
   contents: read          # 只读源码
@@ -62,6 +67,7 @@ jobs:
       # secrets 未配置时在 run 内检测为空则跳过；continue-on-error 确保同步失败也不阻断 Pages 部署。
       # 注意：GitHub Actions 的 if 条件不允许使用 secrets 上下文，故用 env 传入 + shell 判断。
       - name: Sync static assets to Tencent COS
+        if: github.event_name == 'workflow_dispatch' && inputs.sync_cos
         continue-on-error: true
         env:
           TENCENT_SECRET_ID: ${{ secrets.TENCENT_SECRET_ID }}

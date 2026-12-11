@@ -25,15 +25,28 @@ function Cover({ video, image, title }: { video?: string; image?: string; title:
     io.observe(box.current)
     return () => io.disconnect()
   }, [])
-  const useFrame = visible && !!video && (!poster || badImage)
+  const [hover,setHover]=useState(false)
+  useEffect(()=>{
+    const card=box.current?.closest('a,button')
+    if(!card||!matchMedia('(hover:hover)').matches)return
+    const enter=()=>setHover(true)
+    const leave=()=>{ref.current?.pause();setHover(false)}
+    card.addEventListener('mouseenter',enter)
+    card.addEventListener('mouseleave',leave)
+    return ()=>{
+      card.removeEventListener('mouseenter',enter)
+      card.removeEventListener('mouseleave',leave)
+    }
+  },[])
+  const useFrame = visible && !!video && (hover || !poster || badImage)
   useHlsVideo(ref, useFrame ? video : undefined)
   return <span ref={box} className="rg-cover"><span>{title}</span>
-    {poster && !badImage
+    {!useFrame && poster && !badImage
       ? <img loading="lazy" src={poster} alt="" onError={() => setBadImage(true)} />
-      : useFrame && <video ref={ref} muted playsInline preload="metadata" aria-hidden="true"
+      : useFrame && <video ref={ref} autoPlay={hover} loop muted playsInline onCanPlay={e=>{if(hover)e.currentTarget.play().catch(()=>{})}} preload="metadata" aria-hidden="true"
           onLoadedMetadata={e => {
             const v = e.currentTarget
-            if (Number.isFinite(v.duration) && v.duration > 0) v.currentTime = Math.min(1.5, v.duration / 3)
+            if (!hover && Number.isFinite(v.duration) && v.duration > 0) v.currentTime = Math.min(1.5, v.duration / 3)
           }} />}
   </span>
 }
@@ -41,7 +54,7 @@ function Cover({ video, image, title }: { video?: string; image?: string; title:
 function Film({ src, title }: { src: string; title: string }) {
   const ref = useRef<HTMLVideoElement>(null)
   useHlsVideo(ref, src)
-  return <video ref={ref} className="rg-film" controls autoPlay muted playsInline
+  return <video ref={ref} className="rg-film" controls loop autoPlay muted playsInline
     poster={still(src)} aria-label={title} />
 }
 
@@ -79,6 +92,16 @@ export function ResourceGallery() {
   const src = work?.files[i]
   const base = '/projects/' + slug
   const groupPath = parent ? base + '/case/' + parent.id : base
+  const total=top?cases.length:work?work.files.length:works.length
+  const pages=Math.max(1,Math.ceil(total/12))
+  const page=Math.max(1,Math.min(pages,Math.floor(Number(q.get('page')))||1))
+  const offset=(page-1)*12
+  function flip(n:number){
+    const next=new URLSearchParams(q)
+    next.set('page',String(n))
+    setQ(next)
+    window.scrollTo(0,0)
+  }
   const title = work?.title ?? (parent ? tx(parent.name) : project ? tx(project.titleZh) : t('未找到项目','Project not found'))
 
   function selectClip(n: number, replace = false) {
@@ -109,20 +132,25 @@ export function ResourceGallery() {
     <h1>{title}</h1>
 
     <section className="rg-grid">
-      {top ? cases.map((c,n) => <Link key={c.id} to={base + '/case/' + c.id}>
+      {top ? cases.slice(offset,offset+12).map((c,n) => <Link key={c.id} to={base + '/case/' + c.id}>
         <Cover title={tx(c.name)} image={project ? caseCoverPath(project,c) : undefined}
           video={c.confidential ? undefined : c.works?.[0]?.videos[0] ?? c.videos?.[0] ?? c.video}/>
-        <small>PROJECT / {String(n+1).padStart(2,'0')}</small><strong>{tx(c.name)} ↗</strong>
-      </Link>) : work ? work.files.map((v,n) => <button key={v+n} onClick={() => selectClip(n)}>
+        <small>PROJECT / {String(offset+n+1).padStart(2,'0')}</small><strong>{tx(c.name)} ↗</strong>
+      </Link>) : work ? work.files.slice(offset,offset+12).map((v,n) => <button key={v+n} onClick={() => selectClip(offset+n)}>
         <Cover title={work.title} video={work.images ? undefined : v} image={work.images ? v : undefined}/>
-        <small>{work.images ? 'IMAGE' : 'VIDEO'} / {String(n+1).padStart(2,'0')}</small>
+        <small>{work.images ? 'IMAGE' : 'VIDEO'} / {String(offset+n+1).padStart(2,'0')}</small>
         <strong>{t('查看','Open')} ↗</strong>
-      </button>) : works.map((w,n) => <Link key={w.id} to={groupPath+'?work='+encodeURIComponent(w.id)}>
+      </button>) : works.slice(offset,offset+12).map((w,n) => <Link key={w.id} state={{openedClip:w.files.length===1}} to={groupPath+'?work='+encodeURIComponent(w.id)+(w.files.length===1?'&clip=0':'')}>
         <Cover title={w.title} video={w.images ? undefined : w.files[0]} image={w.images ? w.files[0] : undefined}/>
-        <small>WORK / {String(n+1).padStart(2,'0')} · {w.files.length} {t('份素材','files')}</small>
+        <small>WORK / {String(offset+n+1).padStart(2,'0')} · {w.files.length} {t('份素材','files')}</small>
         <strong>{w.title} ↗</strong>
       </Link>)}
     </section>
+    {pages>1&&<nav className="rg-pages" aria-label={t('分页','Pagination')}>
+      <button disabled={page===1} onClick={()=>flip(page-1)} aria-label={t('上一页','Previous page')}>←</button>
+      {page} / {pages}
+      <button disabled={page===pages} onClick={()=>flip(page+1)} aria-label={t('下一页','Next page')}>→</button>
+    </nav>}
     {!top && (work ? !work.files.length : !works.length) && <p>{t('暂无公开素材','No public media')}</p>}
     {work?.desc && <p className="rg-desc">{work.desc}</p>}
 
@@ -138,11 +166,11 @@ export function ResourceGallery() {
       </header>
       {work.images ? <img className="rg-film" src={siteAsset(src)} alt={work.title}/>
         : <Film key={src} src={src} title={work.title}/>}
-      <footer>{work.files.map((v,n) => <button key={v+n} aria-current={n===i}
+      {work.files.length>1&&<footer>{work.files.map((v,n) => <button key={v+n} aria-current={n===i}
         aria-label={t('查看素材','Open media')+' '+(n+1)} onClick={() => selectClip(n,true)}>
         <Cover title={String(n+1)} video={work.images ? undefined : v} image={work.images ? v : undefined}/>
         <b>{n+1}</b>
-      </button>)}</footer></>}
+      </button>)}</footer>}</>}
     </dialog>
   </main>
 }

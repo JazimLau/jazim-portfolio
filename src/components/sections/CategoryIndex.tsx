@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useUI } from '../../context/UIContext'
-import { getProjectBySlug } from '../../data/projects'
+import { caseCoverPath,getProjectBySlug } from '../../data/projects'
 import { siteAsset } from '../../lib/media'
 import './category-index.css'
 
@@ -12,13 +12,18 @@ const cards = [
   ['game-social-videos','游戏社媒视频','Social Videos'],
 ] as const
 
+function mosaic(slug:string){
+  const p=getProjectBySlug(slug)
+  if(!p)return []
+  return (p.cases??[]).filter(c=>!c.confidential).slice(0,6).map(c=>caseCoverPath(p,c))
+}
 export function CategoryIndex() {
   const { t, projectsState, setProjectsState } = useUI()
   return <section id="projects" className="shell category-index" aria-labelledby="category-title">
     <h2 id="category-title">{t('全部作品','All Works')}</h2>
     <div>{cards.map(([slug,cn,en]) => <Link key={slug} to={'/projects/'+slug}
       onClick={() => setProjectsState({...projectsState,scrollY:window.scrollY})}>
-      <img src={siteAsset(getProjectBySlug(slug)?.cover)} loading="lazy" alt=""/>
+      <div className="ci-mosaic">{mosaic(slug).map(url=><img key={url} src={siteAsset(url)} loading="lazy" alt=""/>)}</div>
       <strong>{t(cn,en)}</strong><span aria-hidden="true">↗</span>
     </Link>)}</div>
   </section>
