@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { useUI } from '../../context/UIContext'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
-import { VideoPreview } from '../ui/VideoPreview'
+import { Film } from '../../pages/ResourceGallery'
 import { getProjectBySlug, caseCoverPath } from '../../data/projects'
-import { videoStill } from '../../data/videoStills'
+
 import { siteAsset } from '../../lib/media'
 import styles from './WorkFirst.module.css'
 
@@ -61,7 +61,10 @@ export function WorkFirst() {
       </div>
       <div className={styles.stage}>
         <div className={styles.screen}>
-          <VideoPreview key={active} videos={playlist.map(v => v.video)} videoIndex={clipIndex} onVideoChange={setClipIndex} cover={videoStill(clip.video)} alt={tx(clip.name)} mode={reduced ? 'manual' : 'auto'} lazy={false} loopVideo={false} category={tx(clip.name) + clip.part} />
+          <Film key={clip.video} src={clip.video} title={tx(clip.name)} auto={!reduced}/>
+          <div className="featured-clips">{playlist.map((v,i)=>
+            <button type="button" key={v.video+i} aria-pressed={clipIndex===i}
+              onClick={()=>setClipIndex(i)}>{tx(v.name)}{v.part}</button>)}</div>
         </div>
         <aside className={styles.rail}>
           <p className={styles.eyebrow}>{t('精选动效 / SELECTED MOTION', 'SELECTED MOTION')}</p>
@@ -74,7 +77,7 @@ export function WorkFirst() {
       </div>
     </section>
     <section className="shell">
-      <div className={styles.more}><a href={siteAsset('/assets/files/Jazim-Lau-Portfolio.pdf')} download>{t('下载作品集 PDF ↓', 'PORTFOLIO PDF ↓')}</a><span>{t('更多作品', 'Explore more')}</span><Link to="/projects/game-ui-motion-studies">GAME UI MOTION ↗</Link><Link to="/projects/leihuo-external-motion-system/case/tianyu">AI WORKFLOW ↗</Link><Link to="/projects/game-ad-films">VIDEO WORK ↗</Link></div>
+      <div className="portfolio-pdf"><a href={siteAsset('/assets/files/Jazim-Lau-Portfolio.pdf')} download>{t('下载作品集 PDF ↓', 'PORTFOLIO PDF ↓')}</a></div>
     </section>
   </>
 }

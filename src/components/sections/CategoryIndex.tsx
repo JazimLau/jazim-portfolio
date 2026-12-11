@@ -12,10 +12,17 @@ const cards = [
   ['game-social-videos','游戏社媒视频','Social Videos'],
 ] as const
 
+const posterFiles=import.meta.glob('/public/assets/stills/*.jpg')
 function mosaic(slug:string){
   const p=getProjectBySlug(slug)
   if(!p)return []
-  return (p.cases??[]).filter(c=>!c.confidential).slice(0,6).map(c=>caseCoverPath(p,c))
+  return (p.cases??[]).filter(c=>!c.confidential).slice(0,6).map(c=>{
+    const w=c.id==='overwatch'?c.works?.find(x=>x.id==='overwatch-ranked-s2'):c.works?.[0]
+    const v=w?.videos[0]??c.videos?.[0]??c.video
+    const file=v?.split('/').pop()?.replace(/\.m3u8$/,'.jpg')
+    return file && ('/public/assets/stills/'+file in posterFiles)
+      ? '/assets/stills/'+file : caseCoverPath(p,c)
+  })
 }
 export function CategoryIndex() {
   const { t, projectsState, setProjectsState } = useUI()
