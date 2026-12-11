@@ -15,14 +15,14 @@ const caseCount = projects.reduce((sum, p) => sum + (p.cases?.length ?? 0), 0)
 export const navItems: NavItem[] = [
   { id: 'home', index: '01', label: lt('精选动效', 'SELECTED MOTION'), target: 'home' },
   { id: 'projects', index: '02', label: lt('全部作品', 'PROJECTS'), target: 'projects' },
-  { id: 'profile', index: '03', label: lt('关于我', 'ABOUT'), target: 'profile' },
+
   {
     id: 'timeline',
-    index: '04',
+    index: '03',
     label: lt('经历', 'EXPERIENCE'),
     target: 'timeline',
   },
-  { id: 'contact', index: '05', label: lt('联系我', 'CONTACT'), target: 'contact' },
+  { id: 'contact', index: '04', label: lt('联系我', 'CONTACT'), target: 'contact' },
 ]
 
 /**

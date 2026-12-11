@@ -8,14 +8,45 @@ import type { TimelineEntry } from './types'
  */
 export const timeline: TimelineEntry[] = [
   {
-    id: 'leihuo',
+    id: 'netease-identity-v-vx',
     index: '01',
-    period: '2026.07 — PRESENT',
+    period: '2026.10 — PRESENT',
+    org: lt('网易（杭州）网络有限公司', 'NetEase (Hangzhou) Network Co., Ltd.'),
+    role: lt('动效设计师 VX（校招实习）', 'VX Motion Designer (Graduate Internship)'),
+    dept: lt('网易互娱 ·《第五人格》项目组', 'NetEase Games · Identity V'),
+    kind: 'MISSION',
+    status: 'ACTIVE',
+    duties: [
+      lt('负责《第五人格》游戏 UI 动效方案设计与输出，覆盖弹窗、按钮、背包、战斗 HUD、奖励展示及界面切换转场。',
+         'Design and deliver UI motion for Identity V, including popups, buttons, inventory, combat HUD, reward reveals and screen transitions.'),
+      lt('跟进动效在引擎中的实现，与引擎程序协作调试参数，核对上线效果与设计方案的一致性。',
+         'Work with engine programmers to tune animation parameters and verify that the in-game result matches the design.'),
+      lt('主导部门知识库搭建，参与动效制作流程与基础工具优化；收集并整理玩家反馈及社区舆情。',
+         'Lead development of the team knowledge base, improve motion production workflows and tools, and collect player and community feedback.'),
+    ],
+    keywords: [
+      lt('端内 UI 动效','IN-GAME UI'),
+      lt('引擎调试','ENGINE IMPLEMENTATION'),
+      lt('知识库建设','KNOWLEDGE BASE'),
+    ],
+    resultStats: [
+      { value: '7', label: lt('端内动效','In-game animations'), numeric: 7 },
+      { value: '5', label: lt('参与项目','Projects'), numeric: 5 },
+      { value: '2', label: lt('S 级','S tier'), numeric: 2 },
+      { value: '2', label: lt('A 级','A tier'), numeric: 2 },
+      { value: '2', label: lt('B 级','B tier'), numeric: 2 },
+    ],
+    results: [],
+  },
+  {
+    id: 'leihuo',
+    index: '02',
+    period: '2026.07 — 2026.09',
     org: lt('杭州网易雷火科技有限公司', 'Hangzhou NetEase Leihuo Technology Co., Ltd.'),
     role: lt('动效实习生（精英实习）', 'Motion Design Intern (Elite Internship)'),
     dept: lt('平台创新中心 - 媒体创意部', 'Platform Innovation Center · Media Creative Dept.'),
     kind: 'MISSION',
-    status: 'ACTIVE',
+    status: 'COMPLETE',
     duties: [
       lt('端内及端外游戏动效制作', 'In-game and off-client game motion'),
       lt('KV / Slogan / UI / 页面动态表现', 'KV / Slogan / UI / page dynamics'),
@@ -79,7 +110,7 @@ export const timeline: TimelineEntry[] = [
   },
   {
     id: 'brand-pr',
-    index: '02',
+    index: '03',
     period: '2025.04 — 2025.07',
     org: lt('网易（杭州）网络有限公司', 'NetEase (Hangzhou) Network Co., Ltd.'),
     role: lt('游戏视频制作实习生', 'Game Video Production Intern'),
@@ -140,7 +171,7 @@ export const timeline: TimelineEntry[] = [
   },
   {
     id: 'marketing',
-    index: '03',
+    index: '04',
     period: '2023.01 — 2023.07',
     org: lt('网易游戏（广州博冠信息科技有限公司）', 'NetEase Games (Guangzhou Boguan Information Technology Co., Ltd.)'),
     role: lt('视频设计实习生', 'Video Design Intern'),
@@ -199,7 +230,7 @@ export const timeline: TimelineEntry[] = [
   },
   {
     id: 'mengying',
-    index: '04',
+    index: '05',
     period: '2021.03 — 2021.09',
     org: lt('广州梦映动漫网络科技有限公司', 'Guangzhou Mengying Animation Network Technology Co., Ltd.'),
     role: lt('动画实习生', 'Animation Intern'),
@@ -258,7 +289,7 @@ export const timeline: TimelineEntry[] = [
   {
     /* 腾讯光子是项目培训经历，不是实习 —— kind: 'TRAINING' */
     id: 'openlight',
-    index: '05',
+    index: '06',
     period: '2025.09 — 2025.11',
     org: lt('腾讯科技（深圳）有限公司', 'Tencent Technology (Shenzhen) Co., Ltd.'),
     role: lt('游戏动效设计（UI向）· OpenLight 创造营', 'Game UI Motion Design (UI Track) · OpenLight Camp'),

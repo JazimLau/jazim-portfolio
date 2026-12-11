@@ -1,4 +1,4 @@
-﻿.root {
+.root {
   position: relative;
 }
 
@@ -808,3 +808,9 @@
     transition: none;
   }
 }
+
+.resultStats{width:100%;max-width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr));align-items:stretch}
+.resultStatCard{min-width:0;height:auto;min-height:76px;overflow:visible;justify-content:flex-start}
+.resultStatValue,.resultStatLabel{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.resultStatValue{line-height:1.15}
+.resultStatLabel{line-height:1.45}

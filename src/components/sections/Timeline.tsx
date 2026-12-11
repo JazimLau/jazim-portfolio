@@ -356,7 +356,7 @@ export function Timeline() {
 
       <div className={`shell ${styles.shell}`}>
         <SectionHeader
-          index="05"
+          index="03"
           code="EXPERIENCE"
           titleEn="TIMELINE"
           titleZh={t('履历记录', 'Mission log')}

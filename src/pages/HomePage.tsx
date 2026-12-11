@@ -2,7 +2,7 @@ import { useLayoutEffect } from 'react'
 import { useLocation, useNavigationType } from 'react-router-dom'
 import { useUI } from '../context/UIContext'
 import { WorkFirst } from '../components/sections/WorkFirst'
-import { Profile } from '../components/sections/Profile'
+
 import { Timeline } from '../components/sections/Timeline'
 import { CategoryIndex } from '../components/sections/CategoryIndex'
 import { Contact } from '../components/sections/Contact'
@@ -53,7 +53,7 @@ export function HomePage() {
       <main>
         <WorkFirst />
         <CategoryIndex />
-        <Profile />
+        
         <Timeline />
         <Contact onReturnHome={() => window.scrollTo({ top: 0, behavior: 'auto' })} />
       </main>

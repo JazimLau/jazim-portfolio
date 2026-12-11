@@ -1,4 +1,4 @@
-﻿/* =========================================================================
+/* =========================================================================
    global.css 鈥?鍏ㄥ眬鍩哄簳 + 鍏变韩瑙嗚鍘熻锛坲tility锛?   缁勪欢妯″潡鍙啓鑷繁鐙湁鐨勫竷灞€锛岄噸澶嶅嚭鐜扮殑"鍒囪闈㈡澘 / 瀹氫綅瑙掓爣 / 鎵弿绾?/
    缃戞牸搴曠汗 / 绛夊灏忔爣绛?绛夎瑷€缁熶竴鏀惧湪杩欓噷锛屼繚璇佸叏绔欎竴鑷淬€?   ========================================================================= */
 
@@ -543,3 +543,12 @@ section[id] { scroll-margin-top: 92px; }
 .design-rationale { padding:28px 0 40px; }.design-rationale h2 { font-size:24px; margin-bottom:24px; }.design-rationale h2 span { font:11px var(--font-mono); color:var(--text-secondary); margin-left:12px; }
 .design-rationale > div { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }.design-rationale article { border-top:2px solid var(--accent-lime); padding-top:16px; }.design-rationale h3 { font-size:14px; margin-bottom:12px; }.design-rationale p { font-size:13px; line-height:1.8; color:var(--text-secondary); }
 @media(max-width:760px) { .design-rationale > div { grid-template-columns:1fr 1fr; }.project-brief > div { grid-template-columns:64px minmax(0,1fr); }.design-rationale h2 span { display:block; margin:8px 0; } }
+
+:is(#projects,#timeline,#contact)::before{
+  content:"";display:block;position:absolute;pointer-events:none;
+  top:0;left:clamp(18px,4vw,72px);right:clamp(18px,4vw,72px);height:3px;
+  background:
+    linear-gradient(var(--accent-lime,#b8ff3d),var(--accent-lime,#b8ff3d)) right center/5px 3px no-repeat,
+    repeating-linear-gradient(90deg,rgba(117,87,255,.7) 0 6px,transparent 6px 13px) left center/100% 1px no-repeat;
+}
+#projects,#timeline,#contact{position:relative}

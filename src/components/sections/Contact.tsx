@@ -194,7 +194,7 @@ export function Contact({ onReturnHome }: ContactProps) {
       <div className={`${styles.content} shell`}>
         <div className={styles.top}>
           <div className={styles.left}>
-            <span className={styles.kicker}>06 / END OF TRANSMISSION</span>
+            <span className={styles.kicker}>04 / CONTACT</span>
 
             <div className={styles.titleWrap}>
               <h2 className={styles.title}>
@@ -215,14 +215,14 @@ export function Contact({ onReturnHome }: ContactProps) {
 
             <div className={styles.copy}>
               <p className={styles.copyText}>
-                {t('感谢浏览我的当前版本。', 'Thanks for going through this build.')}
-                <br />
-                {t(
-                  '我仍在持续完善游戏UI动效、引擎实现与实时特效能力。',
-                  'I keep pushing on game UI motion, engine implementation and real-time VFX.'
-                )}
+                <strong>{t('刘俊熙｜游戏 UI 动效设计','Junxi Liu · Game UI Motion Design')}</strong><br />
+                {t('澳门城市大学设计学硕士在读 · 网易互娱《第五人格》GUI 动效实习生',
+                   'Design master’s student at City University of Macau · GUI Motion Design Intern on Identity V')}
               </p>
-              <p className={styles.copyEn}>READY FOR THE NEXT MISSION.</p>
+              <p className={styles.copyText}>
+                {t('擅长游戏界面动效设计，包括活动入场、界面转场、按钮反馈与场景氛围动效。熟悉 After Effects 动效预演与资源交付，具有游戏官网、H5 活动页的项目经验。',
+                   'I specialise in event intros, interface transitions, button feedback and ambient animation for games. My experience includes After Effects previews and asset delivery for official game websites and H5 event pages.')}
+              </p>
             </div>
           </div>
 
