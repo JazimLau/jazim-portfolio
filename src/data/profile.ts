@@ -84,7 +84,7 @@ export const profile = {
   school: lt('澳门城市大学 · 设计学硕士在读', 'City University of Macau · MA Design'),
 
   /** 简历文件路径。相对路径：构建产物支持 file:// 直接双击打开。文件暂缺时按钮结构保留，点击给出提示。 */
-  cvPath: './assets/files/Jazim-Lau-CV.pdf',
+  cvPath: './assets/files/Jazim-Lau-CV.pdf?v=9d514d6fdd',
 } as const
 
 /** Profile 区块简介（两段） */
