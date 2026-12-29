@@ -1583,7 +1583,7 @@ export const projects: Project[] = [
             id: "anime-battle-entry",
             name: lt("二次元战斗入口界面动效", "Anime Battle Entry UI Motion"),
             videos: [
-              "/assets/videos/game-ui/anime-battle-entry.m3u8"
+              "/assets/videos/game-ui/anime-battle-entry-b3ae452a.m3u8"
             ],
             description: lt("以错峰卡片入场和局部 RGB 扰动建立战斗入口的阅读节奏，保持状态、进度与导航清晰。", "Staggered card entrances and local RGB offsets establish rhythm while keeping state, progress and navigation readable."),
             meta: lt("Unreal Engine 5 / UMG", "Unreal Engine 5 / UMG"),
