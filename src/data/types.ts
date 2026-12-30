@@ -109,6 +109,15 @@ export interface CaseDetail {
   studyTechTitle?: [string, string]
 }
 
+/** 有独立标题的合集短片。保留单片 id，以便原作品链接继续定位到对应视频。 */
+export interface CaseClip {
+  id: string
+  name: LT
+  src: string
+  description: LT
+  detail?: CaseDetail
+}
+
 /** 案例内的一个活动项目：一个项目名对应一组作品视频（如「仲夏祥瑞」下挂 2 条视频） */
 export interface CaseWork {
   id: string
@@ -116,6 +125,8 @@ export interface CaseWork {
   name: LT
   /** 该活动的视频列表（m3u8） */
   videos: string[]
+  /** 具名单片，顺序与 videos 一致 */
+  clips?: CaseClip[]
   /** 顶部简介（双语，可选）：存在时覆盖案例级 description，使每个子项目顶部简介完全独立 */
   description?: LT
   /** 平台 / 产品标签（双语，可选）：覆盖案例级 meta */

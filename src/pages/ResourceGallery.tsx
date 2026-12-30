@@ -3,6 +3,7 @@ import type { Dispatch, RefObject, SetStateAction } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { caseCoverPath, getProjectBySlug, orderCasesBySubFilter } from '../data/projects'
+import type { ProjectCase } from '../data/types'
 import { siteAsset } from '../lib/media'
 import { useHlsVideo, warmHls } from '../hooks/useHlsVideo'
 import { useUI } from '../context/UIContext'
@@ -82,25 +83,56 @@ function GalleryFilm({src, title, target, dialogSlot}: {
   return createPortal(<Film src={src} title={title} preview={!!target}/>, host)
 }
 
+// 原单片链接中的 clip=0 指向原作品首条视频，合并后按单片 id 还原其在合集中的位置。
+function resolveClipLink(cases: ProjectCase[], caseId: string | undefined, params: URLSearchParams) {
+  const requested = params.get('work')
+  if (!requested) return params
+  for (const c of cases) {
+    if (caseId && c.id !== caseId) continue
+    for (const work of c.works ?? []) {
+      if (!work.clips) continue
+      const index = work.clips.findIndex(clip =>
+        requested === clip.id || requested === c.id + ':' + clip.id
+      )
+      if (index < 0) continue
+      const next = new URLSearchParams(params)
+      next.set('work', work.id)
+      next.set('clip', String(index))
+      return next
+    }
+  }
+  return params
+}
+
+type GalleryWork = {
+  id: string
+  title: string
+  desc: string
+  files: string[]
+  images: boolean
+  clipNames?: string[]
+}
+
 export function ResourceGallery() {
   const { slug, caseId } = useParams()
-  const [q, setQ] = useSearchParams()
+  const [params, setQ] = useSearchParams()
   const nav = useNavigate(), loc = useLocation(), { tx, t } = useUI()
   const dialog = useRef<HTMLDialogElement>(null)
   const dialogSlot = useRef<HTMLDivElement>(null)
   const [hover, setPreview] = useState<Preview | null>(null)
   const project = getProjectBySlug(slug)
   const cases = orderCasesBySubFilter(project)
+  const q = resolveClipLink(cases, caseId, params)
   const group = cases.find(c => c.id === caseId)
   const requested = q.get('work')
   const parent = group ?? (requested ? cases.find(c =>
     c.id === requested || c.works?.some(w => w.id === requested || c.id + ':' + w.id === requested)
   ) : undefined)
 
-  const works = parent?.confidential ? [] : parent?.works?.length
+  const works: GalleryWork[] = parent?.confidential ? [] : parent?.works?.length
     ? parent.works.map(w => ({
         id: w.id, title: tx(w.name), desc: tx(w.description ?? parent.description),
-        files: w.videos, images: false
+        files: w.videos, images: false, clipNames: w.clips?.map(clip => tx(clip.name))
       }))
     : parent ? (() => {
         const videos = parent.videos?.length ? parent.videos : parent.video ? [parent.video] : []
@@ -133,11 +165,12 @@ export function ResourceGallery() {
     window.scrollTo(0,0)
   }
   const title = work?.title ?? (parent ? tx(parent.name) : project ? tx(project.titleZh) : t('未找到项目','Project not found'))
+  const clipTitle = work?.clipNames?.[i] ?? title
 
   function selectClip(n: number, replace = false) {
     const next = new URLSearchParams(q)
     next.set('clip', String(n))
-    setQ(next, { replace, state: { openedClip: true } })
+    setQ(next, { replace, state: replace ? loc.state : { openedClip: true } })
   }
   function close() {
     if (loc.state?.openedClip) nav(-1)
@@ -167,9 +200,9 @@ export function ResourceGallery() {
           video={c.confidential ? undefined : (c.id==='overwatch'?c.works?.find(w=>w.id==='overwatch-ranked-s2'):c.works?.[0])?.videos[0] ?? c.videos?.[0] ?? c.video}/>
         <small>PROJECT / {String(offset+n+1).padStart(2,'0')}</small><strong>{tx(c.name)} ↗</strong>
       </Link>) : work ? work.files.slice(offset,offset+12).map((v,n) => <button key={v+n} onClick={() => selectClip(offset+n)}>
-        <Cover setPreview={setPreview} title={work.title} video={work.images ? undefined : v} image={work.images ? v : undefined}/>
+        <Cover setPreview={setPreview} title={work.clipNames?.[offset+n] ?? work.title} video={work.images ? undefined : v} image={work.images ? v : undefined}/>
         <small>{work.images ? 'IMAGE' : 'VIDEO'} / {String(offset+n+1).padStart(2,'0')}</small>
-        <strong>{t('查看','Open')} ↗</strong>
+        <strong>{work.clipNames?.[offset+n] ?? t('查看','Open')} ↗</strong>
       </button>) : works.slice(offset,offset+12).map((w,n) => <Link key={w.id} state={{openedClip:w.files.length===1}} to={groupPath+'?work='+encodeURIComponent(w.id)+(w.files.length===1?'&clip=0':'')}>
         <Cover setPreview={setPreview} title={w.title} video={w.images ? undefined : w.files[0]} image={w.images ? w.files[0] : undefined}/>
         <small>WORK / {String(offset+n+1).padStart(2,'0')} · {w.files.length} {t('份素材','files')}</small>
@@ -191,18 +224,18 @@ export function ResourceGallery() {
         if (e.key === 'ArrowLeft' && i > 0) selectClip(i-1,true)
         if (e.key === 'ArrowRight' && i+1 < work.files.length) selectClip(i+1,true)
       }}>
-      {src && work && <><header><span>{work.title} · {i+1}/{work.files.length}</span>
+      {src && work && <><header><span>{clipTitle} · {i+1}/{work.files.length}</span>
         <button className="rg-close" autoFocus onClick={close} aria-label={t('关闭','Close')}>×</button>
       </header>
       {work.images ? <img className="rg-film" src={siteAsset(src)} alt={work.title}/>
         : <div ref={dialogSlot}/>}
       {work.files.length>1&&<footer>{work.files.map((v,n) => <button key={v+n} aria-current={n===i}
-        aria-label={t('查看素材','Open media')+' '+(n+1)} onClick={() => selectClip(n,true)}>
+        aria-label={work.clipNames?.[n] ?? t('查看素材','Open media')+' '+(n+1)} onClick={() => selectClip(n,true)}>
         <Cover setPreview={setPreview} title={String(n+1)} video={work.images ? undefined : v} image={work.images ? v : undefined}/>
         <b>{n+1}</b>
       </button>)}</footer>}</>}
     </dialog>
-    {src && work && !work.images && <GalleryFilm key={src} src={src} title={work.title} dialogSlot={dialogSlot}/>}
+    {src && work && !work.images && <GalleryFilm key={src} src={src} title={clipTitle} dialogSlot={dialogSlot}/>}
     {hover && hover.src!==src && <GalleryFilm key={hover.src} src={hover.src} title={title} target={hover.box} dialogSlot={dialogSlot}/>}
   </main>
 }

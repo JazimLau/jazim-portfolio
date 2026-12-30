@@ -22,8 +22,8 @@ function uiClips(module: typeof ae, ids: string[]) {
     const work = module.works!.find(w => w.id === id)!
     return work.videos.map((video, index) => ({
       video,
-      name: work.name,
-      part: work.videos.length > 1 ? ` · ${index + 1}/${work.videos.length}` : '',
+      name: work.clips?.[index]?.name ?? work.name,
+      part: work.videos.length > 1 && !work.clips?.[index] ? ` · ${index + 1}/${work.videos.length}` : '',
       to: `/projects/${ui.slug}/case/${module.id}?work=${id}`,
     }))
   })
@@ -36,7 +36,7 @@ const featuredWorks = [
   }),
   uiClips(ae, ['ae-sci-fi-win', 'gongxi-gacha', 'ae-7day-signin', 'sichuan-opera-event', 'dialogue-wheel-previs', 'medieval-magic-character']),
   uiClips(ue, ['anime-battle-entry', 'dialogue-wheel-whitebox']),
-  uiClips(unity, ['unity-7day-signin', 'anime-wish', 'unity-chest-open']),
+  uiClips(unity, ['unity-anime-motion', 'unity-chest-open']),
 ]
 const picks = [
   { project: commercial, cover: commercial.cover, video: commercial.video, to: `/projects/${commercial.slug}`, code: 'COMMERCIAL GAME MOTION', name: ['网易雷火', 'NetEase Leihuo'], kind: ['商业项目 · 动效设计', 'Commercial · Motion design'], role: ['动效方案 / AE 预演 / 资源交付 / 上线走查', 'Motion specs / AE previs / Asset delivery / QA'], result: ['实习累计：21个官网／活动等动效项目 · 97组资源 · 全部已上线', 'Internship totals: 21 motion projects for official websites, events and related formats · 97 asset sets · All launched'] },

@@ -1,6 +1,6 @@
 import { lt } from './i18n'
 import type { LT } from './i18n'
-import type { Project, ProjectCase, ProjectFilterId, ProjectMetric } from './types'
+import type { CaseClip, Project, ProjectCase, ProjectFilterId, ProjectMetric } from './types'
 
 /**
  * 筛选器 —— 一级分类，顺序固定：雷火端外 / 游戏UI动效 / 宣发 / 广告 / 社媒。
@@ -132,6 +132,87 @@ const deliveryFlow: LT[] = [
   lt('资源交付：按照实现方式输出动画参数、序列帧、视频等资源', 'Asset delivery — export parameters, frame sequences, video per implementation'),
   lt('技术联调：配合技术确认资源接入、层级关系及效果还原', 'Tech integration — confirm asset handoff, hierarchy and fidelity'),
   lt('上线走查：检查最终效果并修复还原、性能及显示异常', 'Post-launch QA — verify the final effect, fix fidelity, performance and display issues'),
+]
+
+const unityAnimeClips: CaseClip[] = [
+  {
+    id: 'unity-7day-signin',
+    name: lt('二次元-七日签到', 'Anime 7-Day Sign-In'),
+    src: '/assets/videos/game-ui/unity-signin-0a8b5d54.m3u8',
+    description: lt(
+      '四列奖励依次入场。浮晶、星轨和武器扫光区分奖励品质，第六天的箭头在待机时持续浮动。',
+      'Four columns of rewards appear in sequence. Floating crystals, star trails and weapon glints distinguish reward tiers, while the day-six arrow bobs in the idle loop.'
+    ),
+    detail: {
+      background: lt('在水下场景中展示七日签到奖励，兼顾卡片的信息层级和待机氛围。', 'A seven-day sign-in screen balances reward information with an underwater idle scene.'),
+      objectives: [
+        lt('将奖励状态和品质区分开，让领取按钮保持清晰。', 'Distinguish claim status from reward quality and keep claim buttons legible.'),
+        lt('用错开的入场节奏引导视线，最后落在第七天的大卡上。', 'Stagger the reveals to lead the eye to the large day-seven card.'),
+      ],
+      role: lt('在 Unity 中编排卡片动画，用脚本和着色器控制浮光、气泡与奖励特效。', 'Animated the cards in Unity and used scripts and shaders for caustics, bubbles and reward effects.'),
+      process: [
+        lt('角色和左侧导航先后进入。四列卡片从第 9、12、15、18 帧开始移动，道具、星级和数量跟进入场。', 'The character enters ahead of the navigation. The four columns start moving on frames 9, 12, 15 and 18, followed by items, stars and quantities.'),
+        lt('前三天已领取的卡片保持静止。第四、五天的领取按钮淡入，第六天的金框固定，箭头上下浮动。', 'Claimed cards stay still. The day-four and day-five claim buttons fade in. The day-six arrow moves against a fixed gold border.'),
+        lt('蓝色奖励保留微光，紫色增加浮晶，金色叠加星轨和武器扫光。', 'Blue rewards glow softly. Purple adds floating crystals, and gold adds star trails and weapon glints.'),
+      ],
+      result: lt('完成入场与待机展示，未接入签到服务、计时和领奖逻辑。', 'The demo shows the entrance and idle loop. Sign-in, timer and claim services are outside its scope.'),
+      tools: ['Unity 2022.3.62f1c1', 'UGUI', 'Animation', 'C#', 'Shader'],
+    },
+  },
+  {
+    id: 'unity-transition',
+    name: lt('二次元-界面过渡', 'Anime UI Transition'),
+    src: '/assets/videos/game-ui/unity-transition-628922ae.m3u8',
+    description: lt(
+      '奖杯弹起，浪花铺满街景。活动标题短暂停留后，浪花退去，露出泳池界面。',
+      'A trophy springs up as a wave covers the street. The event title pauses briefly before the water recedes to reveal the pool.'
+    ),
+    detail: {
+      background: lt('活动开启时，从街景过渡到泳池界面。', 'The event opens with a transition from a street scene to the pool.'),
+      objectives: [
+        lt('用浪花遮住场景切换，给活动标题留出阅读时间。', 'Use a wave to hide the scene change and give the event title time to read.'),
+      ],
+      role: lt('用 UGUI 组织分层素材，以曲线控制奖杯弹性和标题收放。', 'Layered the artwork in UGUI and shaped the trophy bounce and title animation with curves.'),
+      process: [
+        lt('奖杯弹起后，浪沿网格覆盖街景，着色器实时计算水流、折射和亮边。', 'As the trophy springs up, an animated wave mesh covers the street. Shaders render the flow, refraction and rim light.'),
+        lt('标题停留后随浪花退出，最后停在泳池界面。', 'The title holds and then exits with the wave, leaving the pool screen in view.'),
+      ],
+      result: lt('通过 Unity 实时生成转场，支持重播、暂停、继续和拖动预览。', 'The real-time Unity transition supports replay, pause, resume and scrubbing.'),
+      tools: ['Unity 2022.3.62f1c1', 'UGUI', 'C#', 'Shader'],
+    },
+  },
+  {
+    id: 'anime-wish',
+    name: lt('二次元祈愿界面动效', 'Anime Wish UI Motion'),
+    src: '/assets/videos/game-ui/anime-wish.m3u8',
+    description: lt(
+      '用角色坠落、镜片悬浮与局部时空扰动营造宇宙祈愿氛围，入场后收束为清晰、稳定的循环界面。',
+      'A falling character, floating glass and local space-time distortion create a cosmic wish scene that settles into a readable idle loop.'
+    ),
+    detail: {
+      background: lt("以坠落角色、悬浮镜片和宇宙背景组成祈愿界面，在穿越空间的入场演出后保留稳定信息。作品在 Unity 中实现，展示规格为 1080p、30fps。", "The wish screen combines a falling character, floating glass and a cosmic background. A spatial entrance settles into stable information. Implemented in Unity at 1080p and 30fps."),
+      objectives: [
+        lt("视线依次落到角色、活动标题与四周功能入口。", "Guide attention from the character to the event title and surrounding controls."),
+        lt("镜面高光限制在玻璃轮廓内，避免遮住倒影和界面文字。", "Confine reflections to the glass outline to preserve mirror imagery and text."),
+        lt("强速度变化集中于入场，循环保持低幅度悬浮和局部流动。", "Concentrate strong speed changes in the entrance; keep idle floating and local flow restrained.")
+      ],
+      role: lt("拆分 PSD 并在 Unity 中还原构图，使用 Rect Transform 与 Raw Image alpha 关键帧编排动画，由 Animation / Animator 衔接入场和循环；以 Shader Graph 制作镜面裁切、黑洞流动与标题扰动，使用原生粒子系统补充氛围。", "Split the PSD and recreated its composition in Unity. Animated Rect Transform and Raw Image alpha, connected entrance and idle with Animation / Animator, built glass clipping, black-hole flow and title distortion in Shader Graph, and added atmosphere with native particles."),
+      process: [
+        lt("背景曲线拉镜与角色快速下落交叠，随后减速回弹，释放惯性。", "Overlap the background camera move with a fast character descent, then decelerate and rebound."),
+        lt("角色回弹时接入黑洞与标题，以短促 RGB 分离强调标题，再出现四周 UI。", "Introduce the black hole and title during the rebound, briefly emphasize the title with RGB separation, then reveal surrounding UI."),
+        lt("待机让角色轻微漂浮、镜片错时移动，两个镜面各自保留扫光宽度与边界。", "Use subtle character floating and offset glass movement; preserve separate sweep widths and boundaries for both mirrors."),
+        lt("扫光完成后间隔约三秒重复，配合低强度标题杂色、黑洞流动和左右柔光粒子。", "Repeat sweeps after roughly three seconds, with restrained title noise, black-hole flow and soft side particles.")
+      ],
+      result: lt("完成约 4.8 秒入场与 6.1 秒循环的展示，画面约 10.9 秒。当前未接入鼠标、陀螺仪或按钮业务交互；空间感来自不同层级的小幅偏移。", "Completed an approximately 4.8-second entrance and 6.1-second loop, totaling 10.9 seconds. Mouse, gyroscope and button business interactions are not connected; depth comes from small offsets across layers."),
+      tools: [
+        "Unity 2022.3.62f1c1",
+        "Animation / Animator",
+        "Shader Graph 14.0.12",
+        "Particle System",
+        "Built-in Render Pipeline"
+      ]
+    },
+  },
 ]
 
 /**
@@ -1747,82 +1828,17 @@ export const projects: Project[] = [
         mainType: lt('UI / SHADER', 'UI / SHADER'),
         works: [
           {
-            id: "unity-7day-signin",
-            name: lt("二次元-七日签到", "Anime 7-day Sign-in"),
-            videos: [
-              "/assets/videos/game-ui/unity-7day-signin.m3u8"
-            ],
-            description: lt("以递进入场建立奖励期待，用不同强度的光效区分品质，待机持续突出当前可领取奖励。", "Progressive reveals build reward anticipation, tiered effects distinguish quality, and idle cues identify the currently claimable reward."),
-            meta: lt("Unity", "Unity"),
-            role: lt("UGUI / 动画编排 / 材质与粒子", "UGUI / Animation / Materials and particles"),
-            tags: [
-              "UNITY",
-              "REWARD",
-              "UI MOTION"
-            ],
-            detail: {
-              background: lt("七日签到活动页需要同时表达奖励品质与领取状态。入场建立奖励期待，待机持续提示当前可领取内容，并保持文字和操作入口清晰。", "The seven-day sign-in page communicates both reward quality and claim state. The entrance builds anticipation; idle motion identifies the current reward while preserving readable text and controls."),
-              objectives: [
-                lt("通过光效层次与运动强度区分蓝、紫、金三种品质，而非只改变颜色。", "Differentiate blue, purple and gold tiers through effect layers and motion intensity, beyond color alone."),
-                lt("突出第五天可领取奖励，同时让第七天最终奖励形成期待。", "Emphasize the claimable fifth-day reward while building anticipation for day seven."),
-                lt("强反馈集中于入场，待机降低幅度，适合每日重复查看。", "Concentrate strong feedback in the entrance and restrain idle motion for daily viewing.")
-              ],
-              role: lt("基于 AE 预演，在 Unity 中用 UGUI 还原界面层级，以 Animation / Animator 衔接入场与待机，使用粒子系统与 Shader 制作奖励氛围、刀面流光、光圈扰动及局部光影。", "Implemented the AE previs in Unity with UGUI layers and Animation / Animator transitions, using particles and shaders for reward atmosphere, blade highlights, ring distortion and local lighting."),
-              process: [
-                lt("建立背景与主题信息，奖励按第 1/4 天、第 2/5 天、第 3/6 天、第 7 天递进进入。", "Establish the background and theme, then reveal days 1/4, 2/5, 3/6 and finally day 7."),
-                lt("蓝色采用简洁揭示，紫色增加局部辉光与粒子，金色叠加光圈、刀面流光及边框光晕。", "Use a simple blue reveal, add glow and particles for purple, and rings, blade highlights and border glow for gold."),
-                lt("第七天延迟揭晓，以短促闪光和扩散粒子形成峰值，随后收束强度。", "Delay day seven, peak with a brief flash and expanding particles, then reduce intensity."),
-                lt("第四、第五天保留底部呼吸光，第五天补充上升光粒和白色流光，突出可领取状态。", "Keep bottom pulses on days four and five, adding rising particles and a white highlight on day five to mark availability."),
-                lt("Unity 中以 UGUI 分层，Animation / Animator 衔接入场与待机，粒子和 Shader 补充奖励氛围。", "Layer the screen in UGUI, connect entrance and idle with Animation / Animator, and add reward effects through particles and shaders.")
-              ],
-              result: lt("完成入场与待机展示，区分奖励品质与可领取状态；领取交互、跳过演出及重复进入的简化流程尚未实现。", "Completed entrance and idle presentations with distinct reward tiers and claim states. Claim interaction, skipping and simplified repeat-entry flows are not implemented."),
-              tools: [
-                "After Effects",
-                "Unity",
-                "UGUI",
-                "Animation / Animator",
-                "Shader",
-                "Particle System"
-              ]
-            }
-          },
-          {
-            id: "anime-wish",
-            name: lt("二次元祈愿界面动效", "Anime Wish UI Motion"),
-            videos: [
-              "/assets/videos/game-ui/anime-wish.m3u8"
-            ],
-            description: lt("用角色坠落、镜片悬浮与局部时空扰动营造宇宙祈愿氛围，入场后收束为清晰、稳定的循环界面。", "A falling character, floating glass and local space-time distortion create a cosmic wish scene that settles into a readable idle loop."),
-            meta: lt("Unity", "Unity"),
-            role: lt("UI 动画 / Shader Graph / 粒子", "UI animation / Shader Graph / Particles"),
-            tags: [
-              "UNITY",
-              "SHADER GRAPH",
-              "UI MOTION"
-            ],
-            detail: {
-              background: lt("以坠落角色、悬浮镜片和宇宙背景组成祈愿界面，在穿越空间的入场演出后保留稳定信息。作品在 Unity 中实现，展示规格为 1080p、30fps。", "The wish screen combines a falling character, floating glass and a cosmic background. A spatial entrance settles into stable information. Implemented in Unity at 1080p and 30fps."),
-              objectives: [
-                lt("视线依次落到角色、活动标题与四周功能入口。", "Guide attention from the character to the event title and surrounding controls."),
-                lt("镜面高光限制在玻璃轮廓内，避免遮住倒影和界面文字。", "Confine reflections to the glass outline to preserve mirror imagery and text."),
-                lt("强速度变化集中于入场，循环保持低幅度悬浮和局部流动。", "Concentrate strong speed changes in the entrance; keep idle floating and local flow restrained.")
-              ],
-              role: lt("拆分 PSD 并在 Unity 中还原构图，使用 Rect Transform 与 Raw Image alpha 关键帧编排动画，由 Animation / Animator 衔接入场和循环；以 Shader Graph 制作镜面裁切、黑洞流动与标题扰动，使用原生粒子系统补充氛围。", "Split the PSD and recreated its composition in Unity. Animated Rect Transform and Raw Image alpha, connected entrance and idle with Animation / Animator, built glass clipping, black-hole flow and title distortion in Shader Graph, and added atmosphere with native particles."),
-              process: [
-                lt("背景曲线拉镜与角色快速下落交叠，随后减速回弹，释放惯性。", "Overlap the background camera move with a fast character descent, then decelerate and rebound."),
-                lt("角色回弹时接入黑洞与标题，以短促 RGB 分离强调标题，再出现四周 UI。", "Introduce the black hole and title during the rebound, briefly emphasize the title with RGB separation, then reveal surrounding UI."),
-                lt("待机让角色轻微漂浮、镜片错时移动，两个镜面各自保留扫光宽度与边界。", "Use subtle character floating and offset glass movement; preserve separate sweep widths and boundaries for both mirrors."),
-                lt("扫光完成后间隔约三秒重复，配合低强度标题杂色、黑洞流动和左右柔光粒子。", "Repeat sweeps after roughly three seconds, with restrained title noise, black-hole flow and soft side particles.")
-              ],
-              result: lt("完成约 4.8 秒入场与 6.1 秒循环的展示，画面约 10.9 秒。当前未接入鼠标、陀螺仪或按钮业务交互；空间感来自不同层级的小幅偏移。", "Completed an approximately 4.8-second entrance and 6.1-second loop, totaling 10.9 seconds. Mouse, gyroscope and button business interactions are not connected; depth comes from small offsets across layers."),
-              tools: [
-                "Unity 2022.3.62f1c1",
-                "Animation / Animator",
-                "Shader Graph 14.0.12",
-                "Particle System",
-                "Built-in Render Pipeline"
-              ]
-            }
+            id: 'unity-anime-motion',
+            name: lt('二次元动效', 'Anime UI Motion'),
+            clips: unityAnimeClips,
+            videos: unityAnimeClips.map(clip => clip.src),
+            description: lt(
+              '三段 Unity 界面动效。签到页的奖励逐列展开，活动转场用浪花衔接街景与泳池，祈愿界面则从角色坠落过渡到轻缓的悬浮循环。',
+              'Three Unity motion studies. Sign-in rewards appear column by column, a wave carries the scene from street to pool, and the wish screen eases from a character’s fall into a gentle floating loop.'
+            ),
+            meta: lt('Unity', 'Unity'),
+            role: lt('UI 动画 / 材质与特效', 'UI animation / Materials and effects'),
+            tags: ['UNITY', 'UI MOTION', 'SHADER'],
           },
           {
             id: 'unity-chest-open',
