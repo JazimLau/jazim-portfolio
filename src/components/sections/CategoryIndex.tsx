@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
 import { useUI } from '../../context/UIContext'
+import { netease, neteasePicks } from '../../data/netease'
 import { caseCoverPath,getProjectBySlug } from '../../data/projects'
 import { siteAsset } from '../../lib/media'
 import './category-index.css'
 
 const cards = [
-  ['leihuo-external-motion-system','网易雷火游戏动效','NetEase Leihuo'],
+  [netease.slug,netease.titleZh.cn,netease.titleZh.en],
   ['game-ui-motion-studies','游戏 UI 动效练习','Game UI Motion Studies'],
   ['game-promotion-films','游戏宣发视频','Game Promotional Videos'],
   ['game-ad-films','游戏广告视频','Game Ads'],
@@ -14,6 +15,9 @@ const cards = [
 
 const posterFiles=import.meta.glob('/public/assets/stills/*.jpg')
 function mosaic(slug:string){
+  if (slug === netease.slug) return neteasePicks.map(({ video }) =>
+    '/assets/stills/' + video.split('/').pop()!.replace(/\.m3u8$/, '.jpg')
+  )
   const p=getProjectBySlug(slug)
   if(!p)return []
   return (p.cases??[]).filter(c=>!c.confidential).slice(0,6).map(c=>{

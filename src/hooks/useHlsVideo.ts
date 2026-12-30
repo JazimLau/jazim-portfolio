@@ -68,16 +68,25 @@ export function useHlsVideo(
   videoRef: RefObject<HTMLVideoElement | null>,
   src: string | undefined,
   onFatalError?: () => void,
-  bufferedAutoPlay = false
+  onBufferedPlay?: (video: HTMLVideoElement, hasAudio?: boolean) => void
 ): void {
   /* 用 ref 持有错误回调，effect 不依赖它，避免父组件内联箭头导致重复重建 Hls */
   const onErrorRef = useRef(onFatalError)
   onErrorRef.current = onFatalError
+  // 切换静音或从悬停预览进入正片时保留已有缓冲。
+  const onPlayRef = useRef(onBufferedPlay)
+  onPlayRef.current = onBufferedPlay
+  const bufferedAutoPlay = !!onBufferedPlay
 
   useEffect(() => {
     const v = videoRef.current
     if (!v || !src) return
     const autoPlay = bufferedAutoPlay || v.autoplay
+    let hasAudio: boolean | undefined
+    const play = () => {
+      if (onPlayRef.current) onPlayRef.current(v, hasAudio)
+      else void v.play().catch(() => {})
+    }
 
     /* 统一媒体解析：生产环境（VITE_MEDIA_BASE_URL）下 .m3u8 指向 Tencent COS，
        本地开发保持 /assets/videos/... 相对路径。这是全站视频加载的唯一出口。 */
@@ -96,11 +105,7 @@ export function useHlsVideo(
       }
       v.src = resolved
       /* 带 autoPlay 属性（自动播放模式）时，同元素换源后主动拉起播放 */
-      if (autoPlay) {
-        v.play().catch(() => {
-          /* 播放被拦截时静默处理：由组件内 playing 状态回落封面 */
-        })
-      }
+      if (autoPlay) play()
       return
     }
 
@@ -113,11 +118,7 @@ export function useHlsVideo(
         if (cancelled) return
         if (!Hls.isSupported()) {
           v.src = resolved
-          if (autoPlay) {
-            v.play().catch(() => {
-              /* 静默处理 */
-            })
-          }
+          if (autoPlay) play()
           return
         }
         hls = new Hls({
@@ -132,6 +133,9 @@ export function useHlsVideo(
           enableWorker: true,
           lowLatencyMode: false,
         })
+        hls.on(Hls.Events.BUFFER_CODECS, (_, tracks) => {
+          hasAudio = hasAudio || !!(tracks.audio || tracks.audiovideo)
+        })
         // 第一块数据可能只有几帧。先显示首帧，略留余量再自动播放。
         const deferStart = bufferedAutoPlay && hls.config.progressive
         if (deferStart) {
@@ -144,7 +148,7 @@ export function useHlsVideo(
           const start = () => {
             cleanup()
             if (cancelled || !v.paused) return
-            void v.play().catch(() => {})
+            play()
           }
           const ready = () => {
             if (v.buffered.length && v.buffered.end(0) >= 0.35) start()
@@ -165,21 +169,13 @@ export function useHlsVideo(
         }
         /* 带 autoPlay 属性（自动播放模式）时，切源后主动拉起播放；
            否则换条视频时同元素换源不会再次触发浏览器自动播放 */
-        if (autoPlay && !deferStart) {
-          v.play().catch(() => {
-            /* 播放被拦截时静默处理：由组件内 playing 状态回落封面 */
-          })
-        }
+        if (autoPlay && !deferStart) play()
       })
       .catch(() => {
         /* hls.js 加载失败：回落到原生 src（若浏览器不支持则走 onError 回落） */
         if (!cancelled) {
           v.src = resolved
-          if (autoPlay) {
-            v.play().catch(() => {
-              /* 静默处理 */
-            })
-          }
+          if (autoPlay) play()
         }
       })
 

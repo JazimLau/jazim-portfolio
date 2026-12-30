@@ -184,33 +184,21 @@ const unityAnimeClips: CaseClip[] = [
   {
     id: 'anime-wish',
     name: lt('二次元祈愿界面动效', 'Anime Wish UI Motion'),
-    src: '/assets/videos/game-ui/anime-wish.m3u8',
-    description: lt(
-      '用角色坠落、镜片悬浮与局部时空扰动营造宇宙祈愿氛围，入场后收束为清晰、稳定的循环界面。',
-      'A falling character, floating glass and local space-time distortion create a cosmic wish scene that settles into a readable idle loop.'
-    ),
+    src: '/assets/videos/game-ui/anime-wish-f7a53acd.m3u8',
+    description: lt('镜面开裂后，角色从裂隙中坠落。七片镜面向外散开，标题逐字展开，转入悬浮待机。', 'The mirror breaks open, revealing a falling character. Seven shards fan out as the title assembles and settles into a floating loop.'),
     detail: {
-      background: lt("以坠落角色、悬浮镜片和宇宙背景组成祈愿界面，在穿越空间的入场演出后保留稳定信息。作品在 Unity 中实现，展示规格为 1080p、30fps。", "The wish screen combines a falling character, floating glass and a cosmic background. A spatial entrance settles into stable information. Implemented in Unity at 1080p and 30fps."),
+      background: lt('在 Unity 中表现从空间破裂到角色悬浮的连续过程。', 'A Unity sequence moves from a fracture in space to a gentle idle.'),
       objectives: [
-        lt("视线依次落到角色、活动标题与四周功能入口。", "Guide attention from the character to the event title and surrounding controls."),
-        lt("镜面高光限制在玻璃轮廓内，避免遮住倒影和界面文字。", "Confine reflections to the glass outline to preserve mirror imagery and text."),
-        lt("强速度变化集中于入场，循环保持低幅度悬浮和局部流动。", "Concentrate strong speed changes in the entrance; keep idle floating and local flow restrained.")
+        lt('先看清裂口，再看见角色下坠。', 'Establish the opening before the fall.'),
+        lt('角色回升时顺接原有动作，标题落稳后保持整行可读。', 'Blend the recovery into the character animation and keep the assembled title legible.'),
       ],
-      role: lt("拆分 PSD 并在 Unity 中还原构图，使用 Rect Transform 与 Raw Image alpha 关键帧编排动画，由 Animation / Animator 衔接入场和循环；以 Shader Graph 制作镜面裁切、黑洞流动与标题扰动，使用原生粒子系统补充氛围。", "Split the PSD and recreated its composition in Unity. Animated Rect Transform and Raw Image alpha, connected entrance and idle with Animation / Animator, built glass clipping, black-hole flow and title distortion in Shader Graph, and added atmosphere with native particles."),
+      role: lt('界面动效、分层与实时材质', 'UI animation, compositing and real-time materials'),
       process: [
-        lt("背景曲线拉镜与角色快速下落交叠，随后减速回弹，释放惯性。", "Overlap the background camera move with a fast character descent, then decelerate and rebound."),
-        lt("角色回弹时接入黑洞与标题，以短促 RGB 分离强调标题，再出现四周 UI。", "Introduce the black hole and title during the rebound, briefly emphasize the title with RGB separation, then reveal surrounding UI."),
-        lt("待机让角色轻微漂浮、镜片错时移动，两个镜面各自保留扫光宽度与边界。", "Use subtle character floating and offset glass movement; preserve separate sweep widths and boundaries for both mirrors."),
-        lt("扫光完成后间隔约三秒重复，配合低强度标题杂色、黑洞流动和左右柔光粒子。", "Repeat sweeps after roughly three seconds, with restrained title noise, black-hole flow and soft side particles.")
+        lt('背景、底层玻璃与前景碎片分别控制。镜片内的图像与反光沿各自的轨迹运动。', 'The sky, lower glass and foreground shards move independently. Reflections and images inside the shards follow separate paths.'),
+        lt('标题入场时拆分字形和连笔，待机时整行漂移，铜蓝色纹理在笔画内流动。', 'Letterforms and connecting strokes enter separately. The assembled title drifts as copper and blue tones move within its strokes.'),
       ],
-      result: lt("完成约 4.8 秒入场与 6.1 秒循环的展示，画面约 10.9 秒。当前未接入鼠标、陀螺仪或按钮业务交互；空间感来自不同层级的小幅偏移。", "Completed an approximately 4.8-second entrance and 6.1-second loop, totaling 10.9 seconds. Mouse, gyroscope and button business interactions are not connected; depth comes from small offsets across layers."),
-      tools: [
-        "Unity 2022.3.62f1c1",
-        "Animation / Animator",
-        "Shader Graph 14.0.12",
-        "Particle System",
-        "Built-in Render Pipeline"
-      ]
+      result: lt('2 秒入场接 12 秒待机循环，展示片保留回环衔接。', 'A two-second opening flows into a twelve-second idle. The clip includes the loop transition.'),
+      tools: ['Unity', 'Animation / Animator', 'C#', 'Shader'],
     },
   },
 ]
@@ -1359,45 +1347,6 @@ export const projects: Project[] = [
         mainType: lt('预演', 'PREVIS'),
         works: [
           {
-            id: "sichuan-opera-event",
-            date: lt("08.25—08.28", "Aug 25–28"),
-            name: lt("川剧主题活动界面动效", "Sichuan Opera Event UI Motion"),
-            videos: [
-              "/assets/videos/game-ui/sichuan-opera-event.m3u8"
-            ],
-            description: lt("以春节戏台后台为氛围，通过镜面能量汇聚、角色显影和按钮提示建立清晰的观看与操作顺序。", "A festive backstage atmosphere guides attention through gathering mirror energy, character revelation and a confirmation cue."),
-            meta: lt("After Effects", "After Effects"),
-            role: lt("界面动效 / 镜面特效 / 合成", "UI animation / Mirror effects / Compositing"),
-            tags: [
-              "AE",
-              "UI MOTION",
-              "COMPOSITING"
-            ],
-            detail: {
-              background: lt("围绕川剧主题活动界面中的脸谱、镜台、红布和金色纹样展开设计，以红、橙、暖金建立春节戏台后台的氛围。镜面承担主要叙事，角色和确认按钮依次承接视觉重点。", "The opera-themed screen combines masks, a dressing mirror, red fabric and gold ornament. Red, orange and warm gold establish a festive backstage scene, with the mirror leading attention to the character and confirmation button."),
-              objectives: [
-                lt("让镜面变化、角色内容和操作提示形成明确的先后关系。", "Establish a clear order between mirror effects, character content and the action cue."),
-                lt("保留暗部和轮廓对比，控制辉光，避免角色与文字被光效覆盖。", "Preserve dark areas and silhouette contrast so glow does not obscure the character or text."),
-                lt("脸谱流光和按钮呼吸保持克制，辅助状态识别。", "Keep mask reflections and button pulses restrained to support state recognition.")
-              ],
-              role: lt("整理并拆分 PSD 图层，在 AE 中完成场景入场、镜面能量、角色显影遮罩、脸谱流光、按钮反馈及整体合成。AI 用于前期预演、氛围素材和角色轻微动作，最终节奏、遮罩与合成由 AE 调整。", "Separated PSD layers and built the entrance, mirror energy, character-reveal matte, mask reflections, button cues and final composite in AE. AI assisted early previs, atmosphere assets and subtle character motion; timing, mattes and compositing were refined in AE."),
-              process: [
-                lt("拆分场景与角色图层，确定镜面、角色、按钮的视觉层级。", "Separate scene and character layers and define the mirror-character-button hierarchy."),
-                lt("以轻微缩放、位置变化和模糊恢复配合顶部暖光，完成场景入场。", "Use subtle scale, position and blur transitions with overhead warm light for the entrance."),
-                lt("结合分形杂色、湍流置换与 Element 3D 流线，先汇聚暗红能量，再以暖金能量斜向扫过。", "Combine fractal noise, turbulent displacement and Element 3D streams: gather dark-red energy before a diagonal gold sweep."),
-                lt("用能量亮度遮罩带出角色，主体稳定后再出现名称与按钮提示。", "Reveal the character through an energy luminance matte, then introduce the name and button cue."),
-                lt("调整脸谱局部反光、按钮呼吸和整体亮度，统一节奏。", "Refine local mask reflections, button pulses and overall brightness to unify pacing.")
-              ],
-              result: lt("完成以镜面为中心的界面动效预演，角色显影与能量运动形成因果关系。UE5 的材质、Niagara 与蓝图方案属于后续实现思路。", "Completed a mirror-centered UI previs with a causal relationship between energy motion and character revelation. The UE5 material, Niagara and Blueprint approach remains a proposed implementation."),
-              tools: [
-                "After Effects",
-                "Photoshop",
-                "Element 3D",
-                "AI 辅助素材"
-              ]
-            }
-          },
-          {
             id: "medieval-magic-character",
             name: lt("中世纪魔法题材角色属性界面动效", "Medieval Magic Character Attributes UI Motion"),
             videos: [
@@ -1554,44 +1503,6 @@ export const projects: Project[] = [
               ),
               tools: ['After Effects', 'Photoshop', 'AI Tools'],
             },
-          },
-
-          {
-            id: "ae-7day-signin",
-            name: lt("二次元-七日签到", "Anime 7-day Sign-in"),
-            videos: [
-              "/assets/videos/game-ui/ae-7day-signin.m3u8"
-            ],
-            description: lt("以递进入场建立奖励期待，用不同强度的光效区分品质，待机持续突出当前可领取奖励。", "Progressive reveals build reward anticipation, tiered effects distinguish quality, and idle cues identify the currently claimable reward."),
-            meta: lt("AE 动效预演", "AE Motion Previs"),
-            role: lt("动效预演 / 品质层级 / 节奏设计", "Motion previs / Reward hierarchy / Pacing"),
-            tags: [
-              "AE",
-              "REWARD",
-              "UI MOTION"
-            ],
-            detail: {
-              background: lt("七日签到活动页需要同时表达奖励品质与领取状态。入场建立奖励期待，待机持续提示当前可领取内容，并保持文字和操作入口清晰。", "The seven-day sign-in page communicates both reward quality and claim state. The entrance builds anticipation; idle motion identifies the current reward while preserving readable text and controls."),
-              objectives: [
-                lt("通过光效层次与运动强度区分蓝、紫、金三种品质，而非只改变颜色。", "Differentiate blue, purple and gold tiers through effect layers and motion intensity, beyond color alone."),
-                lt("突出第五天可领取奖励，同时让第七天最终奖励形成期待。", "Emphasize the claimable fifth-day reward while building anticipation for day seven."),
-                lt("强反馈集中于入场，待机降低幅度，适合每日重复查看。", "Concentrate strong feedback in the entrance and restrain idle motion for daily viewing.")
-              ],
-              role: lt("在 AE 中制作入场与待机预演，确定卡片递进节奏、三种奖励品质的动态差异和可领取状态的视觉重点，为 Unity 分层实现提供依据。背景和角色采用 AI 生成素材。", "Created the AE entrance and idle previs, defining card timing, motion differences across three reward tiers and emphasis for the claimable state as a reference for Unity implementation. Background and character assets were AI-generated."),
-              process: [
-                lt("建立背景与主题信息，奖励按第 1/4 天、第 2/5 天、第 3/6 天、第 7 天递进进入。", "Establish the background and theme, then reveal days 1/4, 2/5, 3/6 and finally day 7."),
-                lt("蓝色采用简洁揭示，紫色增加局部辉光与粒子，金色叠加光圈、刀面流光及边框光晕。", "Use a simple blue reveal, add glow and particles for purple, and rings, blade highlights and border glow for gold."),
-                lt("第七天延迟揭晓，以短促闪光和扩散粒子形成峰值，随后收束强度。", "Delay day seven, peak with a brief flash and expanding particles, then reduce intensity."),
-                lt("第四、第五天保留底部呼吸光，第五天补充上升光粒和白色流光，突出可领取状态。", "Keep bottom pulses on days four and five, adding rising particles and a white highlight on day five to mark availability."),
-                lt("Unity 中以 UGUI 分层，Animation / Animator 衔接入场与待机，粒子和 Shader 补充奖励氛围。", "Layer the screen in UGUI, connect entrance and idle with Animation / Animator, and add reward effects through particles and shaders.")
-              ],
-              result: lt("完成入场与待机展示，区分奖励品质与可领取状态；领取交互、跳过演出及重复进入的简化流程尚未实现。", "Completed entrance and idle presentations with distinct reward tiers and claim states. Claim interaction, skipping and simplified repeat-entry flows are not implemented."),
-              tools: [
-                "After Effects",
-                "Photoshop",
-                "AI 辅助素材"
-              ]
-            }
           },
 
           {

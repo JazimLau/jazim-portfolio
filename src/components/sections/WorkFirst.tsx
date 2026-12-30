@@ -4,53 +4,39 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { useUI } from '../../context/UIContext'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { Film } from '../../pages/ResourceGallery'
-import { getProjectBySlug, caseCoverPath } from '../../data/projects'
+import { getProjectBySlug } from '../../data/projects'
+import { netease, neteasePicks } from '../../data/netease'
 
 import { siteAsset } from '../../lib/media'
 import styles from './WorkFirst.module.css'
 
 const ui = getProjectBySlug('game-ui-motion-studies')!
-const commercial = getProjectBySlug('leihuo-external-motion-system')!
-const ae = ui.cases!.find(c => c.id === 'ae-previs')!
-const ue = ui.cases!.find(c => c.id === 'ue5')!
-const dialogue = ae.works!.find(w => w.id === 'dialogue-wheel-previs')!
-const whitebox = ue.works!.find(w => w.id === 'dialogue-wheel-whitebox')!
-const unity = ui.cases!.find(c => c.id === 'unity')!
-const unityWork = unity.works!.find(w => w.id === 'unity-chest-open')!
-function uiClips(module: typeof ae, ids: string[]) {
-  return ids.flatMap(id => {
-    const work = module.works!.find(w => w.id === id)!
-    return work.videos.map((video, index) => ({
-      video,
-      name: work.clips?.[index]?.name ?? work.name,
-      part: work.videos.length > 1 && !work.clips?.[index] ? ` · ${index + 1}/${work.videos.length}` : '',
-      to: `/projects/${ui.slug}/case/${module.id}?work=${id}`,
-    }))
-  })
+function modulePick(caseId: string, code: string, ids: string[]) {
+  const group = ui.cases!.find(c => c.id === caseId)!
+  const clips = group.works!.flatMap(work => work.videos.map((video, i) => ({
+    id: work.clips?.[i]?.id ?? work.id, name: work.clips?.[i]?.name ?? work.name, video,
+    to: '/projects/' + ui.slug + '/case/' + caseId,
+  })))
+  return { name: group.name, code, clips: ids.map(id => clips.find(clip => clip.id === id)!) }
 }
-const featuredWorks = [
-  [['wow', 'wow-midsummer'], ['naraka', 'naraka-shangbo'], ['nsh', 'nsh-jiuzhou-mijing'], ['rd', 'rd-official-demo']].flatMap(([caseId, workId]) => {
-    const c = commercial.cases!.find(c => c.id === caseId)!
-    const work = c.works!.find(w => w.id === workId)!
-    return (workId === 'wow-midsummer' ? work.videos.slice(0, 1) : work.videos).map((video, i) => ({ video, name: work.name, part: work.videos.length > 1 ? ` · ${i + 1}/${work.videos.length}` : '', to: `/projects/${commercial.slug}/case/${caseId}?work=${workId}` }))
-  }),
-  uiClips(ae, ['ae-sci-fi-win', 'gongxi-gacha', 'ae-7day-signin', 'sichuan-opera-event', 'dialogue-wheel-previs', 'medieval-magic-character']),
-  uiClips(ue, ['anime-battle-entry', 'dialogue-wheel-whitebox']),
-  uiClips(unity, ['unity-anime-motion', 'unity-chest-open']),
-]
+
 const picks = [
-  { project: commercial, cover: commercial.cover, video: commercial.video, to: `/projects/${commercial.slug}`, code: 'COMMERCIAL GAME MOTION', name: ['网易雷火', 'NetEase Leihuo'], kind: ['商业项目 · 动效设计', 'Commercial · Motion design'], role: ['动效方案 / AE 预演 / 资源交付 / 上线走查', 'Motion specs / AE previs / Asset delivery / QA'], result: ['实习累计：21个官网／活动等动效项目 · 97组资源 · 全部已上线', 'Internship totals: 21 motion projects for official websites, events and related formats · 97 asset sets · All launched'] },
-  { project: ui, cover: caseCoverPath(ui, ae), video: dialogue.videos[0], to: `/projects/${ui.slug}/case/ae-previs?work=${dialogue.id}`, code: 'GAME UI MOTION', name: [ae.name.cn, ae.name.en], kind: ['个人练习 · 交互与动效', 'Personal practice · Interaction & motion'], role: ['视觉层级 / 交互节奏 / AE 动效预演', 'Visual hierarchy / Interaction pacing / AE previs'], result: ['胜利结算 / 抽卡反馈 / 对话轮盘', 'Victory settlement / Gacha reward / Dialogue wheel'] },
-  { project: ui, cover: caseCoverPath(ui, ue), video: whitebox.videos[0], to: `/projects/${ui.slug}/case/ue5`, code: 'REAL-TIME UE5', name: [ue.name.cn, ue.name.en], kind: ['引擎实践 · UI 动效与交互', 'Engine practice · UI motion & interaction'], role: ['UMG 界面 / Blueprint / 事件驱动交互', 'UMG / Blueprint / Event-driven interaction'], result: ['战斗入口 / 对话轮盘 / UMG 界面动效', 'Battle entry / Dialogue wheel / UMG motion'] },
-  { project: ui, cover: caseCoverPath(ui, unity), video: unityWork.videos[0], to: `/projects/${ui.slug}/case/unity`, code: 'REAL-TIME UNITY', name: [unity.name.cn, unity.name.en], kind: ['引擎实践 · UI 与实时特效', 'Engine practice · UI & real-time FX'], role: ['UI 动画 / Shader / Particle System', 'UI animation / Shader / Particle System'], result: ['界面动态表现 / 实时材质 / 粒子反馈', 'Interface motion / Real-time materials / Particle feedback'] },
+  {
+    name: netease.titleZh,
+    code: 'NETEASE GAME MOTION',
+    clips: neteasePicks,
+  },
+  modulePick('ae-previs', 'GAME UI MOTION', ['ae-sci-fi-win', 'gongxi-gacha', 'medieval-magic-character']),
+  modulePick('ue5', 'REAL-TIME UE5', ['anime-battle-entry']),
+  modulePick('unity', 'REAL-TIME UNITY', ['unity-transition', 'anime-wish']),
 ]
 
 export function WorkFirst() {
   const { t, tx, projectsState, setProjectsState } = useUI()
   const reduced = useReducedMotion()
-  const [active, setActive] = useState(3)
+  const [active, setActive] = useState(0)
   const [clipIndex, setClipIndex] = useState(0)
-  const playlist = featuredWorks[active]
+  const playlist = picks[active].clips
   const clip = playlist[Math.min(clipIndex, playlist.length - 1)]
   const remember = () => setProjectsState({ ...projectsState, scrollY: window.scrollY })
   return <>
@@ -63,16 +49,16 @@ export function WorkFirst() {
         <div className={styles.screen}>
           <Film key={clip.video} src={clip.video} title={tx(clip.name)} auto={!reduced}/>
           <div className="featured-clips">{playlist.map((v,i)=>
-            <button type="button" key={v.video+i} aria-pressed={clipIndex===i}
-              onClick={()=>setClipIndex(i)}>{tx(v.name)}{v.part}</button>)}</div>
+            <button type="button" key={v.id} aria-pressed={clipIndex===i}
+              onClick={()=>setClipIndex(i)}>{tx(v.name)}</button>)}</div>
         </div>
         <aside className={styles.rail}>
           <p className={styles.eyebrow}>{t('精选动效 / SELECTED MOTION', 'SELECTED MOTION')}</p>
           <h2>{t('先看作品。', 'See the work.')}</h2>
           <p className={styles.note}>{t('从视觉预演到实时交互', 'From motion studies to real-time UI')}</p>
-          <div className={styles.choices}>{picks.map((p, i) => <button key={p.code} type="button" className={`${styles.choice} ${i === active ? styles.active : ''}`} aria-pressed={i === active} onClick={() => { setActive(i); setClipIndex(0) }}><span className={styles.number}>0{i+1}</span><span><strong>{t(...p.name as [string,string])}</strong><small>{p.code}</small></span><ArrowUpRight size={20}/></button>)}</div>
-          <Link className={styles.primary} to={clip.to.split('?')[0]} onClick={remember}>{t('浏览本组作品', 'Explore this collection')}<ArrowRight size={18}/></Link>
-          <p className={styles.note}>{t('默认静音 · 可暂停 / 全屏观看', 'Muted by default · Pause / Fullscreen')}</p>
+          <div className={styles.choices}>{picks.map((p, i) => <button key={p.code} type="button" className={`${styles.choice} ${i === active ? styles.active : ''}`} aria-pressed={i === active} onClick={() => { setActive(i); setClipIndex(0) }}><span className={styles.number}>0{i+1}</span><span><strong>{tx(p.name)}</strong><small>{p.code}</small></span><ArrowUpRight size={20}/></button>)}</div>
+          <Link className={styles.primary} to={clip.to} onClick={remember}>{t('浏览本组作品', 'Explore this collection')}<ArrowRight size={18}/></Link>
+          <p className={styles.note}>{t('有原声的作品支持有声播放 · 可全屏', 'Original sound where available · Fullscreen')}</p>
         </aside>
       </div>
     </section>

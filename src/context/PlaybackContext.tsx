@@ -20,10 +20,9 @@ interface PlaybackContextValue {
 const PlaybackContext = createContext<PlaybackContextValue | null>(null)
 
 export function PlaybackProvider({ children }: { children: ReactNode }) {
-  /* 声音默认关闭 + 首次取消静音音量 75%：都只在当前会话内保持，
-     重新打开网站一律回到静音（浏览器自动播放策略也更友好）。
-     用户手动拖动音量后保持自己的值，不再强制回 75%。 */
-  const [soundOn, setSoundOn] = useState<boolean>(false)
+  /* 正片默认播放原声。用户的静音和音量选择随当前会话保留，
+     悬停预览和浏览器拦截只影响当前视频。 */
+  const [soundOn, setSoundOn] = useState(true)
   const [volume, setVolume] = useState<number>(0.75)
 
   const value = useMemo(
