@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { useUI } from '../../context/UIContext'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
@@ -34,10 +33,14 @@ const picks = [
 export function WorkFirst() {
   const { t, tx, projectsState, setProjectsState } = useUI()
   const reduced = useReducedMotion()
-  const [active, setActive] = useState(0)
-  const [clipIndex, setClipIndex] = useState(0)
+  const location = useLocation()
+  const navigate = useNavigate()
+  // 选择跟随当前首页历史记录，后退可恢复，切换视频本身不增加后退次数。
+  const selected = location.state?.featuredClip
+  const active = Math.max(0, picks.findIndex(p => p.clips.some(c => c.id === selected)))
   const playlist = picks[active].clips
-  const clip = playlist[Math.min(clipIndex, playlist.length - 1)]
+  const clip = playlist.find(c => c.id === selected) ?? playlist[0]
+  const select = (featuredClip: string) => navigate(location, { replace: true, state: { featuredClip } })
   const remember = () => setProjectsState({ ...projectsState, scrollY: window.scrollY })
   return <>
     <section id="home" className={`${styles.hero} shell`}>
@@ -48,16 +51,16 @@ export function WorkFirst() {
       <div className={styles.stage}>
         <div className={styles.screen}>
           <Film key={clip.video} src={clip.video} title={tx(clip.name)} auto={!reduced}/>
-          <div className="featured-clips">{playlist.map((v,i)=>
-            <button type="button" key={v.id} aria-pressed={clipIndex===i}
-              onClick={()=>setClipIndex(i)}>{tx(v.name)}</button>)}</div>
+          <div className="featured-clips">{playlist.map(v=>
+            <button type="button" key={v.id} aria-pressed={clip.id===v.id}
+              onClick={()=>select(v.id)}>{tx(v.name)}</button>)}</div>
         </div>
         <aside className={styles.rail}>
           <p className={styles.eyebrow}>{t('精选动效 / SELECTED MOTION', 'SELECTED MOTION')}</p>
           <h2>{t('先看作品。', 'See the work.')}</h2>
           <p className={styles.note}>{t('从视觉预演到实时交互', 'From motion studies to real-time UI')}</p>
-          <div className={styles.choices}>{picks.map((p, i) => <button key={p.code} type="button" className={`${styles.choice} ${i === active ? styles.active : ''}`} aria-pressed={i === active} onClick={() => { setActive(i); setClipIndex(0) }}><span className={styles.number}>0{i+1}</span><span><strong>{tx(p.name)}</strong><small>{p.code}</small></span><ArrowUpRight size={20}/></button>)}</div>
-          <Link className={styles.primary} to={clip.to} onClick={remember}>{t('浏览本组作品', 'Explore this collection')}<ArrowRight size={18}/></Link>
+          <div className={styles.choices}>{picks.map((p, i) => <button key={p.code} type="button" className={`${styles.choice} ${i === active ? styles.active : ''}`} aria-pressed={i === active} onClick={() => select(p.clips[0].id)}><span className={styles.number}>0{i+1}</span><span><strong>{tx(p.name)}</strong><small>{p.code}</small></span><ArrowUpRight size={20}/></button>)}</div>
+          <Link className={styles.primary} to={clip.to} state={{ featuredClip: clip.id }} onClick={remember}>{t('浏览本组作品', 'Explore this collection')}<ArrowRight size={18}/></Link>
           <p className={styles.note}>{t('有原声的作品支持有声播放 · 可全屏', 'Original sound where available · Fullscreen')}</p>
         </aside>
       </div>

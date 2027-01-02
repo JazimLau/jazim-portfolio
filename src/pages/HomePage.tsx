@@ -32,6 +32,8 @@ export function HomePage() {
     handled.current = location.key
     if (navigationType !== 'POP') clearReloadMarker()
     if (restoreReloadPosition() || restoredThisRender()) return
+    // 精选内部切换只更新当前历史记录，保持用户正在观看的位置。
+    if (navigationType === 'REPLACE' && location.state?.featuredClip) return
     const target = (location.state as { scrollTo?: string } | null)?.scrollTo
     if (target && navigationType !== 'POP') {
       const el = document.getElementById(target)

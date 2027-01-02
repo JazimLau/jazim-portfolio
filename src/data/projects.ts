@@ -134,6 +134,24 @@ const deliveryFlow: LT[] = [
   lt('上线走查：检查最终效果并修复还原、性能及显示异常', 'Post-launch QA — verify the final effect, fix fidelity, performance and display issues'),
 ]
 
+const unityPracticeClips: CaseClip[] = [
+  {
+    id: 'unity-chest',
+    name: lt('宝箱开启', 'Chest Opening'),
+    src: '/assets/videos/game-ui/unity-chest-open.m3u8',
+    description: lt('宝箱开启与奖励展示。', 'A chest opens to reveal its rewards.'),
+  },
+  {
+    id: 'unity-mini-draw',
+    name: lt('小程序游戏-抽奖动画', 'Mini Game - Prize Draw'),
+    src: '/assets/videos/game-ui/unity-mini-draw-5b9b45f6.m3u8',
+    description: lt(
+      '双手聚光点亮水晶球，镜头穿过金光揭晓宠物，再拉回召唤界面。',
+      'Light gathers in the crystal ball. The camera pushes through a golden burst to reveal the pet, then pulls back to the summon screen.'
+    ),
+  },
+]
+
 const unityAnimeClips: CaseClip[] = [
   {
     id: 'unity-7day-signin',
@@ -1762,7 +1780,8 @@ export const projects: Project[] = [
             date: lt('2026.04', '2026.04'),
             role: lt('UI 动效 / Shader / 实时特效', 'UI motion / Shader / Real-time FX'),
             tags: ['UNITY', 'SHADER', 'PARTICLE SYSTEM'],
-            videos: ['/assets/videos/game-ui/unity-chest-open.m3u8'],
+            clips: unityPracticeClips,
+            videos: unityPracticeClips.map(clip => clip.src),
             detail: {
               background: lt(
                 '该练习围绕游戏 UI 的实时动态表现展开，需要将界面动画与引擎特效结合，在有限的界面结构中建立清晰的动态层级，并通过实时材质和粒子效果增强视觉反馈。',

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import type { Dispatch, RefObject, SetStateAction } from 'react'
+import type { Dispatch, MouseEvent, RefObject, SetStateAction } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { caseCoverPath, getProjectBySlug, orderCasesBySubFilter } from '../data/projects'
@@ -173,6 +173,7 @@ export function ResourceGallery() {
   const { slug, caseId } = useParams()
   const [params, setQ] = useSearchParams()
   const nav = useNavigate(), loc = useLocation(), { tx, t } = useUI()
+  const featuredClip = loc.state?.featuredClip
   const dialog = useRef<HTMLDialogElement>(null)
   const dialogSlot = useRef<HTMLDivElement>(null)
   const [hover, setPreview] = useState<Preview | null>(null)
@@ -220,8 +221,14 @@ export function ResourceGallery() {
   function flip(n:number){
     const next=new URLSearchParams(q)
     next.set('page',String(n))
-    setQ(next)
+    setQ(next, { state: loc.state, replace: !!featuredClip })
     window.scrollTo(0,0)
+  }
+  // 精选路径每层保留一条历史记录，站内返回与浏览器后退一致。
+  function backFromFeatured(e: MouseEvent<HTMLAnchorElement>) {
+    if (!featuredClip || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    nav(-1)
   }
   const level = (inNetease ? 1 : 0) + (work ? 3 : top ? 1 : 2)
   const section = work ? 'MEDIA' : !top ? 'WORK SELECT' : inNetease ? 'COLLECTIONS' : 'PROJECT SELECT'
@@ -232,14 +239,14 @@ export function ResourceGallery() {
   function selectClip(n: number, replace = false) {
     const next = new URLSearchParams(q)
     next.set('clip', String(n))
-    setQ(next, { replace, state: replace ? loc.state : { openedClip: true } })
+    setQ(next, { replace, state: replace ? loc.state : { featuredClip, openedClip: true } })
   }
   function close() {
     if (loc.state?.openedClip) nav(-1)
     else {
       const next = new URLSearchParams(q)
       next.delete('clip')
-      setQ(next, { replace: true })
+      setQ(next, { replace: true, state: { featuredClip } })
     }
   }
   useEffect(() => {
@@ -255,10 +262,12 @@ export function ResourceGallery() {
       return <Navigate replace to={base + '/case/ae-previs'}/>
   }
   return <main id="main-content" className="rg">
-    <nav>{isIdentity && parent?.works?.length === 1
+    <nav>{featuredClip && !work
+      ? <Link to="/" onClick={backFromFeatured}>← {t('返回精选动效','Back to selected motion')}</Link>
+      : isIdentity && parent?.works?.length === 1
       ? <Link to={base}>← {tx(identity.titleZh)}</Link>
       : work
-      ? <Link to={groupPath}>← {t('返回作品列表','Back to works')}</Link>
+      ? <Link to={groupPath} onClick={backFromFeatured}>← {t('返回作品列表','Back to works')}</Link>
       : caseId ? <Link to={base}>← {t('返回项目列表','Back to projects')}</Link>
       : inNetease ? <Link to={'/projects/' + netease.slug}>← {tx(netease.titleZh)}</Link>
       : <Link to="/" state={{ scrollTo: 'projects' }}>← {t('全部作品','All works')}</Link>}
@@ -284,7 +293,7 @@ export function ResourceGallery() {
         <Cover setPreview={setPreview} title={work.clipNames?.[offset+n] ?? work.title} video={work.images ? undefined : v} image={work.images ? v : undefined}/>
         <small>{work.images ? 'IMAGE' : 'VIDEO'} / {String(offset+n+1).padStart(2,'0')}</small>
         <strong>{work.clipNames?.[offset+n] ?? t('查看','Open')} ↗</strong>
-      </button>) : works.slice(offset,offset+12).map((w,n) => <Link key={w.id} state={{openedClip:w.files.length===1}} to={groupPath+'?work='+encodeURIComponent(w.id)+(w.files.length===1?'&clip=0':'')}>
+      </button>) : works.slice(offset,offset+12).map((w,n) => <Link key={w.id} state={{featuredClip,openedClip:w.files.length===1}} to={groupPath+'?work='+encodeURIComponent(w.id)+(w.files.length===1?'&clip=0':'')}>
         <Cover setPreview={setPreview} title={w.title} video={w.images ? undefined : w.files[0]} image={w.images ? w.files[0] : undefined}/>
         <small>WORK / {String(offset+n+1).padStart(2,'0')} · {w.files.length} {t('份素材','files')}</small>
         <strong>{w.title} ↗</strong>
