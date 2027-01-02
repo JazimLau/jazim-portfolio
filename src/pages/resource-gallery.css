@@ -17,6 +17,7 @@
 .rg dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 8px}
 .rg button.rg-close{width:36px;height:36px;padding:0;font:24px/1 var(--font-mono);cursor:pointer}
 .rg-film{display:block;width:100%;max-height:68dvh;aspect-ratio:16/9;object-fit:contain;background:#000;color-scheme:dark}
+.rg dialog video.rg-film{aspect-ratio:auto 16/9}
 .rg-screen{position:relative}
 button.rg-sound{position:absolute;z-index:1;right:12px;top:12px;min-height:40px;padding:8px 14px;border:1px solid currentColor;background:#0a0e10ed;color:var(--accent-lime,#b8ff3d);font:600 13px var(--font-mono);cursor:pointer}
 .rg dialog footer{display:flex;gap:7px;overflow-x:auto;padding-top:9px}
